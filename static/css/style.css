@@ -1,81 +1,3 @@
-/* =====================================================
-   DRIP LAB - style.css  (versão responsiva + tema escuro)
-
-   ORDEM DO ARQUIVO
-
-   PARTE A - MEDIA QUERIES (vêm primeiro)
-     A0. Geral (menu, rodapé, base)
-     A1. Página inicial (inclui a votação de drops)
-     A2. Página da loja
-     A3. Página de login
-     A4. Página de produto
-     A5. Página de compra (carrinho)
-     A6. Página de perfil
-     A7. Página sobre nós
-     A8. Dashboard (controle)
-
-   PARTE B - CÓDIGO NORMAL
-     B1.  Base (reset, links, body, atributo hidden, dialog)
-     B2.  Menu (inclui o botão de tema)
-     B3.  Componentes compartilhados
-     B4.  Página inicial (destaque, drop atual, trapézios,
-          destaques, votação, faixa "Junte-se")
-     B5.  Página da loja
-     B6.  Página de login
-     B7.  Página de produto
-     B8.  Página de compra (carrinho)
-     B9.  Página de perfil
-     B10. Página sobre nós
-     B11. Dashboard
-
-   PARTE C - TEMA CLARO / ESCURO
-     C1. Paleta (variáveis de cor)
-     C2. Transição da troca de tema
-     C3. Aplicação do modo escuro, na mesma ordem da Parte B
-
-   BREAKPOINTS USADOS
-     1280px  notebooks pequenos
-     1100px  tablets na horizontal
-     1024px  tablets
-      900px  tablets na vertical
-      820px  carrinho (item em grade)
-      760px  menu em duas linhas
-      700px  celulares grandes
-      600px  celulares
-      480px  celulares pequenos
-      380px  celulares muito pequenos
-
-   COMO OS MEDIA QUERIES VENCEM O CÓDIGO NORMAL
-   Como os media queries vêm ANTES do código normal, todos
-   eles usam o prefixo abaixo (aninhamento CSS):
-
-       html:not(#r):not(#r):not(#r) { & #seletor { ... } }
-
-   Esse prefixo aumenta a especificidade, então as regras
-   responsivas sempre vencem as regras normais, mesmo as que
-   usam vários IDs. Ao criar um novo media query, mantenha o
-   padrão: abra o bloco com o prefixo e escreva cada seletor
-   começando com "& ".
-
-   COMO O TEMA ESCURO FUNCIONA (PARTE C)
-   O tema.js coloca data-tema="claro" ou "escuro" no <html>.
-   A Parte C só muda CORES. Como os media queries só mexem em
-   tamanho e layout, os dois sistemas não se atrapalham.
-   ===================================================== */
-
-
-
-/* =====================================================
-   =====================================================
-   PARTE A - MEDIA QUERIES
-   =====================================================
-   ===================================================== */
-
-
-/* =====================================================
-   A0. GERAL (MENU, RODAPÉ, BASE)
-   ===================================================== */
-
 @media (max-width: 1024px) {
     html:not(#r):not(#r):not(#r) {
 
@@ -117,7 +39,6 @@
 @media (max-width: 760px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Menu em duas linhas: logo + ícones em cima, links embaixo */
         & #menugeral {
             height: auto;
             flex-wrap: wrap;
@@ -157,7 +78,6 @@
             width: 180px;
         }
 
-        /* Rodapé */
         & #rodape {
             height: auto;
             min-height: 140px;
@@ -178,7 +98,6 @@
 @media (max-width: 600px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Evita o zoom automático do iPhone ao tocar nos campos */
         & input,
         & select,
         & textarea {
@@ -198,24 +117,13 @@
         & #menugeral h1 {
             font-size: 22px;
         }
-
-        /* Três ícones no menu (conta, carrinho e tema): mais juntos */
-        & #conta {
-            gap: 12px;
-            padding-right: 12px;
-        }
     }
 }
 
 
-/* =====================================================
-   A1. PÁGINA INICIAL
-   ===================================================== */
-
 @media (max-width: 1024px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Destaque */
         & #destaque {
             min-height: 640px;
             padding: 24px;
@@ -256,7 +164,6 @@
             font-size: 15px;
         }
 
-        /* Drop atual */
         & #textodropatual h2 {
             font-size: 26px;
         }
@@ -274,13 +181,11 @@
             flex: 0 0 200px;
         }
 
-        /* Os sliders aceitam o arrasto com o dedo */
         & .dropslider,
         & .slider {
             touch-action: pan-x pan-y;
         }
 
-        /* Trapézios */
         & #trapeziodrops {
             height: 200px;
         }
@@ -305,7 +210,6 @@
             padding: 20px 6% 20px 20px;
         }
 
-        /* Destaques */
         & #destaques {
             width: 92%;
             padding: 30px 20px;
@@ -319,23 +223,12 @@
         & #textodestaque a {
             font-size: 16px;
         }
-
-        /* Votação: duas colunas */
-        & #secao-votacoes {
-            width: 92%;
-            padding: 24px 20px;
-        }
-
-        & #grade-propostas-votacao {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
     }
 }
 
 @media (max-width: 900px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Destaque: tudo empilhado */
         & #destaque {
             min-height: 560px;
             padding: 20px;
@@ -370,7 +263,6 @@
             margin-left: 0;
         }
 
-        /* Drop atual: imagem em cima, sliders embaixo */
         & #divdrop {
             flex-direction: column;
         }
@@ -384,14 +276,8 @@
             height: auto;
         }
 
-        /* Grade de destaques */
         & #destaques #grade-destaques {
             grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-
-        /* Votação */
-        & #cabecalho-votacoes h2 {
-            font-size: 22px;
         }
     }
 }
@@ -443,7 +329,6 @@
             gap: 12px;
         }
 
-        /* Trapézios */
         & #trapeziodrops {
             height: 150px;
         }
@@ -474,7 +359,6 @@
             margin-left: 18%;
         }
 
-        /* Destaques */
         & #destaques {
             width: 94%;
             margin: 24px auto;
@@ -513,43 +397,9 @@
             width: 36px;
             height: 36px;
         }
-
-        /* Votação: uma coluna */
-        & #secao-votacoes {
-            width: 94%;
-            margin: 30px auto;
-            padding: 20px 14px;
-            border-radius: 12px;
-        }
-
-        & #cabecalho-votacoes {
-            margin-bottom: 20px;
-        }
-
-        & #cabecalho-votacoes h2 {
-            font-size: 18px;
-        }
-
-        & #cabecalho-votacoes p {
-            font-size: 13px;
-        }
-
-        & #grade-propostas-votacao {
-            height: 520px;
-            grid-template-columns: 1fr;
-            gap: 16px;
-        }
-
-        & .item-votacao h3 {
-            font-size: 18px;
-        }
     }
 }
 
-
-/* =====================================================
-   A2. PÁGINA DA LOJA
-   ===================================================== */
 
 @media (max-width: 1280px) {
     html:not(#r):not(#r):not(#r) {
@@ -566,24 +416,6 @@
     }
 }
 
-@media (max-width: 1100px) {
-    html:not(#r):not(#r):not(#r) {
-
-        /* Filtros mais compactos para continuarem lado a lado */
-        & .linhafiltros {
-            gap: 30px;
-        }
-
-        & #opcroupatipo {
-            grid-template-columns: repeat(3, 130px);
-        }
-
-        & #grupoordena {
-            width: 200px;
-        }
-    }
-}
-
 @media (max-width: 1024px) {
     html:not(#r):not(#r):not(#r) {
 
@@ -591,7 +423,6 @@
             height: auto;
         }
 
-        /* Caixa do próximo drop */
         & #boxtimeloja {
             width: 94%;
         }
@@ -617,7 +448,6 @@
 @media (max-width: 900px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Caixa do próximo drop empilhada */
         & #boxtimeloja {
             flex-direction: column;
             gap: 16px;
@@ -641,7 +471,6 @@
             margin-left: 0;
         }
 
-        /* Filtros */
         & #pesquisaloja {
             width: 92%;
         }
@@ -678,7 +507,6 @@
             width: 92%;
         }
 
-        /* Grade */
         & #graderoupas {
             grid-template-columns: repeat(3, minmax(0, 1fr));
         }
@@ -726,11 +554,6 @@
         }
     }
 }
-
-
-/* =====================================================
-   A3. PÁGINA DE LOGIN
-   ===================================================== */
 
 @media (max-width: 900px) {
     html:not(#r):not(#r):not(#r) {
@@ -796,10 +619,6 @@
     }
 }
 
-
-/* =====================================================
-   A4. PÁGINA DE PRODUTO
-   ===================================================== */
 
 @media (max-width: 900px) {
     html:not(#r):not(#r):not(#r) {
@@ -892,10 +711,6 @@
 }
 
 
-/* =====================================================
-   A5. PÁGINA DE COMPRA (CARRINHO)
-   ===================================================== */
-
 @media (max-width: 1100px) {
     html:not(#r):not(#r):not(#r) {
 
@@ -909,7 +724,6 @@
             width: 100%;
         }
 
-        /* Lista em cima, resumo embaixo */
         & #carrinho-layout {
             width: 94%;
             flex-direction: column;
@@ -919,7 +733,7 @@
 
         & #esqcompra,
         & #recibo {
-            width: 10%;
+            width: 100%;
         }
 
         & #recibo {
@@ -938,7 +752,6 @@
 @media (max-width: 820px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Item do carrinho em grade */
         & .itemcarrinho {
             height: auto;
             display: grid;
@@ -1037,12 +850,11 @@
         }
 
         & #confirmarcompra {
-            width: 100%;
+            width: 90%;
             max-width: 300px;
             height: 42px;
         }
 
-        /* Modal de pagamento */
         & #modalpagamento {
             max-height: 92vh;
             overflow-y: auto;
@@ -1061,7 +873,6 @@
             font-size: 22px;
         }
 
-        /* Modal de novo local */
         & #modallocal {
             max-height: 92vh;
         }
@@ -1095,11 +906,6 @@
     }
 }
 
-
-/* =====================================================
-   A6. PÁGINA DE PERFIL
-   ===================================================== */
-
 @media (max-width: 1100px) {
     html:not(#r):not(#r):not(#r) {
 
@@ -1116,7 +922,6 @@
 @media (max-width: 900px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Menu do perfil vira uma grade no topo */
         & #contperfil {
             flex-direction: column;
         }
@@ -1155,7 +960,6 @@
             width: 100%;
         }
 
-        /* Configurações */
         & #divperfil,
         & #divdelete,
         & #divlocais {
@@ -1172,7 +976,6 @@
 @media (max-width: 700px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Cabeçalho do perfil */
         & #blocoperfil {
             flex-direction: column;
             gap: 16px;
@@ -1219,7 +1022,6 @@
             font-size: 28px;
         }
 
-        /* Pedidos */
         & .pedido {
             flex-direction: column;
             text-align: center;
@@ -1235,7 +1037,6 @@
             justify-content: center;
         }
 
-        /* Configurações */
         & #gradeinfoperfil {
             grid-template-columns: 1fr;
         }
@@ -1301,7 +1102,6 @@
             overflow-y: auto;
         }
 
-        /* Modal do pedido */
         & #modalpedido .conteudomodal {
             padding: 22px 16px;
         }
@@ -1346,12 +1146,6 @@
 }
 
 
-/* =====================================================
-   A7. PÁGINA SOBRE NÓS
-   (as cartas usam flex: #divtopicos é uma linha que
-   quebra em coluna nos celulares)
-   ===================================================== */
-
 @media (max-width: 1100px) {
     html:not(#r):not(#r):not(#r) {
 
@@ -1372,26 +1166,24 @@
             font-size: 22px;
         }
 
-        /* Cartas: dividem a largura e mantêm a proporção */
         & #divtopicos {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 12px;
             padding: 30px 12px;
         }
 
         & .cartasobre {
-            flex: 1 1 0;
-            width: auto;
-            max-width: 320px;
+            width: 100%;
+            max-width: 400px;
             height: auto;
             aspect-ratio: 5 / 6;
         }
 
         & .cartatexto {
-            font-size: 14px;
+            font-size: 18px;
             padding: 16px;
         }
 
-        /* Seção do jogo */
         & #jogosobre h2 {
             font-size: 64px;
         }
@@ -1461,16 +1253,10 @@
             font-size: 18px;
             text-align: left;
         }
-    }
-}
 
-@media (max-width: 700px) {
-    html:not(#r):not(#r):not(#r) {
-
-        /* Cartas bem estreitas: texto um pouco menor */
-        & .cartatexto {
-            font-size: 13px;
-            padding: 12px;
+        & #divtopicos {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            justify-items: center;
         }
     }
 }
@@ -1482,20 +1268,12 @@
             font-size: 16px;
         }
 
-        /* Cartas empilhadas, uma por linha */
         & #divtopicos {
-            flex-direction: column;
+            grid-template-columns: 1fr;
         }
 
         & .cartasobre {
-            flex: none;
-            width: 90%;
             max-width: 340px;
-        }
-
-        & .cartatexto {
-            font-size: 16px;
-            padding: 20px;
         }
 
         & #jogosobre {
@@ -1520,7 +1298,6 @@
     }
 }
 
-/* Telas de toque: o texto das cartas fica sempre visível (não depende do hover) */
 @media (hover: none) and (pointer: coarse) {
     html:not(#r):not(#r):not(#r) {
 
@@ -1547,10 +1324,6 @@
     }
 }
 
-
-/* =====================================================
-   A8. DASHBOARD (CONTROLE)
-   ===================================================== */
 
 @media (max-width: 900px) {
     html:not(#r):not(#r):not(#r) {
@@ -1582,12 +1355,10 @@
 @media (max-width: 700px) {
     html:not(#r):not(#r):not(#r) {
 
-        /* Dashboard em coluna */
         & .dbx-raiz {
             flex-direction: column;
         }
 
-        /* Menu ocupa a largura inteira */
         & .dbx-menu {
             width: 100%;
             max-width: none;
@@ -1595,7 +1366,6 @@
             padding: 16px;
         }
 
-        /* Em telas pequenas, o menu deixa de ser sticky */
         & .dbx-menu-conteudo {
             position: static;
         }
@@ -1633,7 +1403,6 @@
             gap: 8px;
         }
 
-        /* Produtos do modal */
         & .dbx-prod {
             flex-direction: column;
         }
@@ -1708,19 +1477,6 @@
     }
 }
 
-
-
-/* =====================================================
-   =====================================================
-   PARTE B - CÓDIGO NORMAL
-   =====================================================
-   ===================================================== */
-
-
-/* =====================================================
-   B1. BASE
-   ===================================================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -1743,9 +1499,9 @@ a {
 
 body {
     background-color: #181818;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Elementos ocultos */
 [hidden] {
     display: none !important;
 }
@@ -1753,11 +1509,6 @@ body {
 dialog {
     margin: auto;
 }
-
-
-/* =====================================================
-   B2. MENU
-   ===================================================== */
 
 #menugeral {
     width: 100%;
@@ -1793,7 +1544,6 @@ dialog {
     font-weight: 400;
 }
 
-/* Sublinhado animado dos links */
 #base a::after {
     content: "";
     display: block;
@@ -1807,7 +1557,6 @@ dialog {
     width: 100%;
 }
 
-/* Ícones de conta, carrinho e tema */
 #conta {
     width: 20%;
     display: flex;
@@ -1819,7 +1568,7 @@ dialog {
 }
 
 #conta img {
-    width: 30px;
+    width: 40px;
     display: block;
     transition: filter 0.3s ease;
 }
@@ -1828,21 +1577,12 @@ dialog {
     filter: drop-shadow(0 0 5px #FF5A1F);
 }
 
-/* Botões do menu (perfil e tema): sem o visual padrão do navegador */
-#btnperfil,
-#btntema {
+#btnperfil {
     background-color: transparent;
     border: none;
     cursor: pointer;
 }
 
-#btntema:focus-visible {
-    outline: 2px solid rgb(123, 44, 191);
-    outline-offset: 4px;
-    border-radius: 6px;
-}
-
-/* Menu suspenso do perfil */
 .perfil {
     position: relative;
 }
@@ -1888,13 +1628,6 @@ dialog {
     border-radius: 5px;
 }
 
-
-/* =====================================================
-   B3. COMPONENTES COMPARTILHADOS
-   ===================================================== */
-
-/* ---------- Contador do drop (home e loja) ---------- */
-
 #tempo {
     display: flex;
     justify-content: center;
@@ -1914,12 +1647,6 @@ dialog {
     font-size: 20px;
     color: #181818;
 }
-
-
-/* ---------- Cards de produto ----------
-   .item     = grades (home, loja, favoritos) e sliders do produto
-   .dropitem = slider do drop atual (home)
-   ---------------------------------------- */
 
 .item,
 .dropitem {
@@ -1943,7 +1670,7 @@ dialog {
 .dropitem-img {
     width: 100%;
     aspect-ratio: 1 / 1;
-    background-color: #35323D;
+    background-color: #D9D9D9;
     border-radius: 5px;
     display: flex;
     align-items: center;
@@ -1993,34 +1720,28 @@ dialog {
     color: #181818;
 }
 
-/* Tag "MAIS VENDIDO" */
 .item-tag {
-    width: 120px;
-    height: 13px;
+    width: 150px;
+    height: 15px;
     background-color: #FF5A1F;
     border-radius: 20px;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 600;
     color: #fff;
     text-align: center;
 }
 
-/* Link que envolve o card inteiro (leva para produto.html) */
 .item > a,
 .dropitem > a {
     display: block;
 }
 
-/* Evita que o navegador "puxe" imagem/link ao arrastar os sliders */
 .dropslider a,
 .dropslider img,
 .slider a,
 .slider img {
     -webkit-user-drag: none;
 }
-
-
-/* ---------- Botão de formulário (login e novo local) ---------- */
 
 .btnform {
     width: 300px;
@@ -2041,9 +1762,6 @@ dialog {
 .btnform:hover {
     transform: scale(1.05);
 }
-
-
-/* ---------- Base dos modais (compra e perfil) ---------- */
 
 .conteudomodal {
     position: relative;
@@ -2092,16 +1810,12 @@ dialog {
     border: 2px solid #181818;
     color: #181818;
 }
-
-/* Duas colunas dentro dos modais de local */
 .linhalocal {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
 }
 
-
-/* ---------- Rodapé ---------- */
 
 #rodape {
     width: 100%;
@@ -2128,17 +1842,9 @@ dialog {
     font-weight: 400;
     cursor: pointer;
 }
-
-
-/* =====================================================
-   B4. PÁGINA INICIAL
-   ===================================================== */
-
-/* ---------- Destaque (botões + contador) ---------- */
-
 #destaque {
     width: 100%;
-    min-height: 1100px;
+    min-height: 850px;
     padding: 40px;
     box-sizing: border-box;
     background-image: url("../images/promocional/banner_index.png");
@@ -2151,15 +1857,15 @@ dialog {
 }
 
 #btnjogo {
-    width: 250px;
-    height: 40px;
+    width: 300px;
+    height: 60px;
     background: linear-gradient(-110deg, #4A148C, #8A2BE2);
     font-family: 'Montserrat', sans-serif;
-    font-size: 20px;
+    font-size: 26px;
     color: #FFFFFF;
     font-weight: 700;
     border: none;
-    border-radius: 5px;
+    border-radius: 12px;
     transition: transform 0.3s ease;
 }
 
@@ -2224,9 +1930,6 @@ dialog {
     padding: 20px;
 }
 
-
-/* ---------- Drop atual ---------- */
-
 #dropatual {
     width: 100%;
     background-color: #fff;
@@ -2244,14 +1947,14 @@ dialog {
 
 #textodropatual h2 {
     font-family: 'Montserrat', sans-serif;
-    font-size: 28px;
+    font-size: 32px;
     font-weight: 700;
     color: #181818;
 }
 
 #textodropatual p {
     font-family: 'Montserrat', sans-serif;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 500;
     color: #181818;
 }
@@ -2300,7 +2003,6 @@ dialog {
     gap: 30px;
 }
 
-/* Slider arrastável */
 .dropslider {
     width: 100%;
     overflow-x: auto;
@@ -2330,7 +2032,6 @@ dialog {
 }
 
 
-/* ---------- Trapézios (drop anterior / próximo) ---------- */
 
 #trapeziodrops {
     width: 100%;
@@ -2366,13 +2067,11 @@ dialog {
     color: #FFFFFF;
 }
 
-/* Drop anterior */
 #cima {
     padding: 20px 100px 20px 10%;
     clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
 }
 
-/* Próximo drop */
 #baixo {
     padding: 20px 10% 20px 20px;
     clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
@@ -2384,19 +2083,16 @@ dialog {
     white-space: nowrap;
 }
 
-
-/* ---------- Destaques (grade paginada) ---------- */
-
 #destaques {
-    width: 75%;
+    width: 85%;
     margin: 40px auto;
-    padding: 20px 30px;
+    padding: 40px 30px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     font-family: 'Montserrat', sans-serif;
     background-color: #fff;
-    border-radius: 20px;
+    border-radius: 40px;
 }
 
 #textodestaque {
@@ -2408,7 +2104,7 @@ dialog {
 }
 
 #textodestaque h2 {
-    font-size: 24px;
+    font-size: 32px;
     font-weight: 700;
     color: #181818;
     transition: color 0.3s ease;
@@ -2420,7 +2116,7 @@ dialog {
 
 #textodestaque a {
     color: #181818;
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 700;
     transition: color 0.3s ease;
 }
@@ -2431,30 +2127,23 @@ dialog {
 
 #grade-destaques {
     width: 100%;
-    margin: 0 auto !important;
-
     display: grid;
-
-    /* Produtos menores e colunas centralizadas */
-    grid-template-columns: repeat(4, minmax(0, 300px));
-
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px 15px;
+    margin: 0 auto !important;
     justify-content: center;
     align-items: start;
-
-    /* Menor espaço entre os produtos */
-    column-gap: 25px;
-    row-gap: 30px;
 }
 
 #grade-destaques .item {
-    width: 95%;
+    width: 100%;
     min-width: 0;
     margin: 0;
 }
 
 #grade-destaques .item-img {
     border-radius: 7px;
-    background-color: #35323D;
+    background-color: #e9e9e9;
 }
 
 #grade-destaques .item-content {
@@ -2471,8 +2160,6 @@ dialog {
     font-size: 12px;
     font-weight: 600;
 }
-
-/* Paginação */
 #paginacao-destaques {
     display: flex;
     justify-content: center;
@@ -2504,226 +2191,6 @@ dialog {
     color: white;
 }
 
-
-/* ---------- Votação de drops e propostas ---------- */
-
-#secao-votacoes {
-    width: 75%;
-    margin: 50px auto;
-    padding: 30px;
-    box-sizing: border-box;
-
-    background-color: #fff;
-    border: 2px solid #181818;
-    border-radius: 15px;
-
-    font-family: 'Montserrat', sans-serif;
-}
-
-/* Cabeçalho */
-#cabecalho-votacoes {
-    width: 100%;
-    margin-bottom: 30px;
-}
-
-#cabecalho-votacoes h2 {
-    font-size: 26px;
-    font-weight: 800;
-    color: #181818;
-    margin-bottom: 10px;
-}
-
-#cabecalho-votacoes p {
-    font-size: 14px;
-    font-weight: 500;
-    color: #555;
-    line-height: 1.6;
-}
-
-#cabecalho-votacoes strong {
-    color: #7B2CBF;
-    font-weight: 800;
-}
-
-/* Grade de propostas (com rolagem vertical, sem barra) */
-#grade-propostas-votacao {
-    width: 100%;
-    height: 480px;              /* altura da janela de rolagem */
-    padding: 20px 6px 10px;     /* folga para o hover (-5px) e a sombra não serem cortados */
-    box-sizing: border-box;
-
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-auto-rows: 400px;      /* altura fixa de cada card */
-    gap: 20px;
-
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: none;
-    scroll-snap-type: y proximity;
-    scroll-padding-top: 20px;
-}
-
-#grade-propostas-votacao::-webkit-scrollbar {
-    display: none;
-}
-
-/* Card de proposta */
-.item-votacao {
-    width: 100%;
-    height: 100%;               /* ocupa os 400px da linha */
-    min-height: 0;
-    box-sizing: border-box;
-    padding: 14px;
-
-    display: flex;
-    flex-direction: column;
-
-    background-color: #fff;
-    border: 2px solid #D9D9D9;
-    border-radius: 10px;
-    scroll-snap-align: start;
-
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.item-votacao:hover {
-    transform: translateY(-5px);
-    border-color: #7B2CBF;
-    box-shadow: 0 5px 15px rgba(24, 24, 24, 0.10);
-}
-
-/* Topo: nome e contagem de votos */
-.votacao-topo {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 12px;
-    flex-shrink: 0;
-}
-
-.item-votacao h3 {
-    font-size: 20px;
-    font-weight: 800;
-    color: #181818;
-}
-
-.votacao-contagem {
-    font-size: 13px;
-    font-weight: 800;
-    color: #7B2CBF;
-    white-space: nowrap;
-}
-
-/* Descrição e tags (a área rola se o texto for grande) */
-.votacao-info {
-    flex: 1;
-    min-height: 0;              /* essencial para o overflow funcionar dentro do flex */
-    width: 100%;
-    margin-bottom: 10px;
-
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    scrollbar-width: none;
-}
-
-.votacao-info::-webkit-scrollbar {
-    display: none;
-}
-
-.votacao-descricao {
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.6;
-    text-align: justify;
-    color: #555;
-    margin-bottom: 18px;
-}
-
-.votacao-tags {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;            /* quebra para a linha de baixo quando não couber */
-    gap: 6px;
-
-    flex-shrink: 0;             /* não deixa o flex espremer o bloco */
-    margin-top: 4px;
-    padding-bottom: 6px;
-}
-
-.votacao-categoria {
-    white-space: nowrap;        /* a quebra só acontece entre tags, nunca dentro de uma */
-
-    padding: 5px 10px;
-    background-color: #7B2CBF;
-    color: #fff;
-    border-radius: 20px;
-
-    font-size: 10px;
-    font-weight: 800;
-    text-transform: uppercase;
-}
-
-/* Rodapé do card: criador e botão */
-.votacao-criador {
-    font-size: 11px;
-    font-weight: 600;
-    color: #888;
-    padding-top: 10px;
-}
-
-.btn-votar {
-    width: 100%;
-    min-height: 42px;
-
-    margin-top: 15px;
-    padding: 10px;
-
-    background-color: #7B2CBF;
-    color: #fff;
-
-    border: none;
-    border-radius: 6px;
-
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-
-    cursor: pointer;
-
-    transition:
-        background-color 0.3s ease,
-        transform 0.3s ease;
-}
-
-.btn-votar:hover {
-    background-color: #9D4EDD;
-    transform: translateY(-2px);
-}
-
-.votacao-criador,
-.btn-votar {
-    flex-shrink: 0;
-}
-
-/* Botão depois de votar */
-.btn-votar.votado {
-    background-color: #F77F00;
-}
-
-.btn-votar.votado:hover {
-    background-color: #FF5A1F;
-}
-
-
-/* ---------- Faixa "Junte-se" ---------- */
-
 #juntesesite {
     width: 100%;
 }
@@ -2740,12 +2207,6 @@ dialog {
 }
 
 
-/* =====================================================
-   B5. PÁGINA DA LOJA
-   ===================================================== */
-
-/* ---------- Banner ---------- */
-
 #bannerloja {
     width: 100%;
     height: 400px;
@@ -2756,14 +2217,13 @@ dialog {
 
 #bannerloja img {
     display: block;
-    width: 75%;
-    margin: 0 auto;
+    width: 100%;
     height: auto;
     object-fit: cover;
+    margin: 0 auto;
 }
 
 
-/* ---------- Caixa do próximo drop ---------- */
 
 #droptimeloja {
     width: 100%;
@@ -2774,8 +2234,8 @@ dialog {
 }
 
 #boxtimeloja {
-    width: 75%;
-    margin: 0 auto 50px;
+    width: 90%;
+    margin: 0 auto;
     padding: 15px;
     background-color: #181818;
     border-radius: 10px;
@@ -2841,37 +2301,24 @@ dialog {
 }
 
 
-/* ---------- Busca e filtros ----------
-   Organização da área de pesquisa:
-     1. Campo de busca (no topo)
-     2. Linha de filtros: tipo de roupa | tamanho | ordenar por
-        - os três grupos ficam centralizados e próximos entre si
-        - todos os botões/campos têm a mesma altura (38px), então
-          as linhas de "tipo" e "tamanho" ficam alinhadas
-        - o espaço VERTICAL entre as opções é maior (16px), e o
-          espaço HORIZONTAL foi reduzido (14px)
-     3. Ações (limpar / aplicar)
-   ---------------------------------------- */
-
 #contbuscaloja {
     width: 100%;
     display: flex;
     background-color: #fff;
-    padding: 5px 0 80px 0;
+    padding: 5px 0 20px 0;
 }
 
 #pesquisaloja {
-    width: 1100px;
+    width: 95%;
     margin: 0 auto;
     font-family: 'Montserrat', sans-serif;
 }
 
-/* Campo de busca */
 .pesquisaroupa {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 0 14px;
+    padding: 10px 0;
 }
 
 .pesquisaroupa button {
@@ -2879,7 +2326,7 @@ dialog {
     height: 40px;
     background-color: rgb(123, 44, 191);
     border: none;
-    border-radius: 20px 0 0 20px; /* arredondado à esquerda */
+    border-radius: 20px 0 0 20px; 
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2890,7 +2337,7 @@ dialog {
     width: 100%;
     height: 40px;
     border: 2px solid #333;
-    border-radius: 0 20px 20px 0; /* arredondado à direita */
+    border-radius: 0 20px 20px 0; 
     padding: 0 10px;
     outline: none;
     transition: border-color 0.4s, box-shadow 0.4s;
@@ -2901,63 +2348,61 @@ dialog {
     box-shadow: 0 0 0 4px rgba(124, 58, 237, .25);
 }
 
-/* Linha com os três grupos de filtro */
 .linhafiltros {
     width: 100%;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 24px 60px;          /* vertical | horizontal */
+    justify-content: space-between;
     margin: 10px auto 0;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px 60px;
 }
 
 .titulopesqform {
-    display: block;
     font-size: 16px;
     font-weight: 700;
+    display: block;
     line-height: 1.2;
 }
 
-/* Cada grupo: título em cima, opções embaixo */
-#grupotiporoupa,
-#grupotamroupa,
-#grupoordena {
+#grupotiporoupa {
+    width: 50%;
     display: flex;
     flex-direction: column;
-    gap: 12px;               /* espaço entre o título e as opções */
+    gap: 12px;
+    flex: 0 0 auto;
 }
 
-#grupotiporoupa,
 #grupotamroupa {
-    width: auto;
+    width: 20%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     flex: 0 0 auto;
 }
 
 #grupoordena {
-    width: 240px;
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     min-width: 180px;
     flex: 0 0 auto;
 }
 
-/* Tipo de roupa: 3 colunas juntas, com mais espaço vertical */
 #opcroupatipo {
     display: grid;
-    grid-template-columns: repeat(3, 150px);
-    column-gap: 14px;
-    row-gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
 }
 
-/* Tamanho: 2 colunas, mesmas linhas do tipo de roupa */
 #opctamanhoroupa {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(2, 80px);
-    column-gap: 14px;
-    row-gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
 }
 
-/* Botões de opção (tipo de roupa e tamanho) */
 .opcroupa,
 .opctamanho {
     border-radius: 5px;
@@ -2979,13 +2424,7 @@ dialog {
 .opctamanho {
     width: 80px;
     padding: 2px;
-    margin-left: 0;
-}
-
-/* Mesma altura para tudo na área de pesquisa (alinha as linhas) */
-#pesquisaloja .opcroupa,
-#pesquisaloja .opctamanho {
-    height: 38px;
+    margin-left: 20px;
 }
 
 .opcroupa input,
@@ -3020,10 +2459,9 @@ dialog {
     color: #fff;
 }
 
-/* Ordenar por (mesma altura dos botões) */
 #ordenar {
     width: 100%;
-    height: 38px;
+    height: 35px;
     background-color: #fff;
     border: 2px solid #333;
     border-radius: 5px;
@@ -3041,15 +2479,14 @@ dialog {
     color: #181818;
 }
 
-/* Ações dos filtros (centralizadas, logo abaixo das opções) */
 .acoesfiltro {
-    width: 100%;
+    width: 90%;
     margin: 0 auto;
-    padding-top: 24px;
+    padding-top: 30px;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    justify-content: flex-end;
     gap: 20px;
+    align-items: center;
 }
 
 .btn-limpar {
@@ -3092,33 +2529,24 @@ dialog {
 }
 
 
-/* ---------- Grade de roupas ----------
-   O fundo fica na própria grade (largura total), então
-   mudar gap, padding ou margin dos itens não deixa o
-   fundo preto aparecer. */
 
 #graderoupas {
     width: 100%;
-    padding-top: 10px;
-    padding-bottom: 30px;
+    padding-top: 20px;
+    padding-bottom: 50px;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 220px));
-    justify-content: center;   /* centraliza as colunas */
-    gap: 8px 12px;             /* vertical | horizontal */
+    grid-template-columns: repeat(6, 1fr);
+    justify-items: center;
+    gap: 5px;
     background-color: #fff;
     font-family: 'Montserrat', sans-serif;
+    justify-content: center;
 }
 
 #graderoupas .item {
+    margin-bottom: 20px;
     width: 100%;
-    margin-bottom: 0;          /* o espaço vertical vem do gap */
 }
-
-
-/* =====================================================
-   B6. PÁGINA DE LOGIN
-   (o botão .btnform está em "Componentes compartilhados")
-   ===================================================== */
 
 #contforms {
     width: 100%;
@@ -3215,7 +2643,6 @@ dialog {
     margin-bottom: 8px;
 }
 
-/* Cores dos botões de cada formulário */
 #loginbtn {
     background-color: rgb(123, 44, 191);
 }
@@ -3227,13 +2654,6 @@ dialog {
 #areasenha button {
     background-color: #181818;
 }
-
-
-/* =====================================================
-   B7. PÁGINA DE PRODUTO
-   ===================================================== */
-
-/* ---------- Box do produto ---------- */
 
 #produto-container {
     width: 100%;
@@ -3251,17 +2671,16 @@ dialog {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
     align-items: stretch;
-    gap: 5px;
+    gap: 35px;
 }
 
-/* ---------- Imagem do produto ---------- */
-
 #produtoimg {
-    width: 80%;
+    width: 100%;
     min-width: 0;
-    height: 515px;
+    min-height: 500px;
+    height: 100%;
 
-    background-color: #35323D;
+    background-color: #D9D9D9;
     border-radius: 10px;
 
     display: flex;
@@ -3273,8 +2692,8 @@ dialog {
 
 #produtoimg img {
     display: block;
-    width: 80%;
-    height: 80%;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     transition: transform 0.3s ease;
 }
@@ -3283,7 +2702,6 @@ dialog {
     transform: scale(1.05);
 }
 
-/* ---------- Informações do produto ---------- */
 
 #produtoinfo {
     width: 100%;
@@ -3296,8 +2714,6 @@ dialog {
     align-items: stretch;
 }
 
-/* Banner */
-
 #produtobanner {
     width: 100%;
     height: auto;
@@ -3307,7 +2723,6 @@ dialog {
     margin: 0;
 }
 
-/* Nome */
 
 #produtonome {
     font-family: 'Montserrat', sans-serif;
@@ -3320,24 +2735,6 @@ dialog {
     text-align: center;
 }
 
-/* Drop */
-
-#produtodrop {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 20px;
-    font-weight: 600;
-    color: #181818;
-    transition: color 0.3s ease;
-    cursor: pointer;
-    text-align: center;
-}
-
-#produtodrop:hover {
-    color: #7B2CBF;
-}
-
-/* Valor */
-
 #produtovalor {
     font-family: 'Montserrat', sans-serif;
     font-size: 20px;
@@ -3348,11 +2745,9 @@ dialog {
     text-align: center;
 }
 
-/* Descrição */
-
 #produtodescricao {
     width: 100%;
-    height: 210px;
+    max-height: 130px;
     overflow-y: auto;
 
     background-color: #D9D9D9;
@@ -3360,20 +2755,20 @@ dialog {
 
     padding: 15px 20px;
     margin-top: 15px;
+    margin-bottom: 20px;
 
     box-sizing: border-box;
 
     font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
     color: #333;
+    height: 210px;
 }
 
 #produtodescricao::-webkit-scrollbar {
     display: none;
 }
-
-/* ---------- Botão de compra ---------- */
 
 #adicionar-carrinho {
     width: 90%;
@@ -3402,8 +2797,6 @@ dialog {
     transform: translateY(-3px);
 }
 
-/* ---------- Seleção de tamanho ---------- */
-
 #produtoinfo #grupotamroupa {
     width: 100%;
     display: flex;
@@ -3414,7 +2807,7 @@ dialog {
 
 #produtoinfo #grupotamroupa > label {
     font-family: 'Montserrat', sans-serif;
-    font-size: 24px !important;
+    font-size: 16px;
     font-weight: 700;
     color: #181818;
     text-align: center;
@@ -3424,9 +2817,9 @@ dialog {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
     gap: 8px;
+    justify-content: center;
     width: 100%;
 }
 
@@ -3443,9 +2836,6 @@ dialog {
     font-size: 14px;
     font-weight: 600;
 }
-
-
-/* ---------- Sliders de outros produtos ---------- */
 
 .secao-produtos {
     width: 90%;
@@ -3487,13 +2877,6 @@ dialog {
     padding: 10px 0 15px;
     box-sizing: border-box;
 }
-
-
-/* =====================================================
-   B8. PÁGINA DE COMPRA (CARRINHO)
-   ===================================================== */
-
-/* ---------- Estrutura da página ---------- */
 
 #contcarrinho {
     width: 100%;
@@ -3544,9 +2927,6 @@ dialog {
     font-size: 20px;
     opacity: 0.6;
 }
-
-
-/* ---------- Lista de produtos do carrinho ---------- */
 
 #listaprodutos {
     width: 100%;
@@ -3693,8 +3073,6 @@ dialog {
 }
 
 
-/* ---------- Recibo (lado direito) ---------- */
-
 #recibo {
     width: 35%;
     height: 800px;
@@ -3709,7 +3087,7 @@ dialog {
 }
 
 #recibotitulo {
-    font-family: 'Montserrat', sans-serif;  
+    font-family: 'Montserrat', sans-serif;
     font-size: 30px;
     font-weight: 700;
     color: #fff;
@@ -3718,7 +3096,6 @@ dialog {
     border-bottom: 2px dotted #D9D9D9;
 }
 
-/* Entrega */
 #entrega {
     width: 90%;
     height: auto;
@@ -3733,7 +3110,7 @@ dialog {
 #formapagamento h2 {
     font-family: 'Montserrat', sans-serif;
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 700;
     color: #fff;
     margin-bottom: 10px;
 }
@@ -3767,7 +3144,6 @@ dialog {
     margin-bottom: 10px;
 }
 
-/* Resumo de valores */
 #resumovalores {
     width: 90%;
     height: auto;
@@ -3807,7 +3183,9 @@ dialog {
 #confirmarcompra {
     width: 300px;
     height: 34px;
-    margin: 20px auto;
+    margin: 0 auto;
+    margin-top: 20px;
+    margin-bottom: 20px;
     text-align: center;
     border: none;
     box-shadow: none;
@@ -3824,9 +3202,6 @@ dialog {
 #confirmarcompra:hover {
     transform: scale(1.05);
 }
-
-
-/* ---------- Forma de pagamento (no recibo) ---------- */
 
 #formapagamento h2 {
     margin-top: 20px;
@@ -3882,9 +3257,6 @@ dialog {
     box-shadow: 0 0 0 4px rgba(124, 58, 237, .25);
 }
 
-
-/* ---------- Locais de entrega (no recibo) ---------- */
-
 #semlocais {
     margin-bottom: 10px;
     font-family: 'Montserrat', sans-serif;
@@ -3895,7 +3267,6 @@ dialog {
     text-align: center;
 }
 
-/* Rolável, mas sem barra */
 #listalocais {
     width: 100%;
     max-height: 230px;
@@ -3913,7 +3284,6 @@ dialog {
     display: none;
 }
 
-/* Cada local (seletores com #entrega para vencer o "#entrega label/input") */
 #entrega .opclocal {
     position: relative;
     width: 100%;
@@ -3934,7 +3304,6 @@ dialog {
                 transform 0.3s ease;
 }
 
-/* Esconde a bolinha do radio (continua funcionando e acessível) */
 #entrega .opclocal input {
     position: absolute;
     opacity: 0;
@@ -3949,7 +3318,6 @@ dialog {
     border-color: rgb(123, 44, 191);
 }
 
-/* Selecionado: bloco roxo */
 #entrega .opclocal:has(input:checked) {
     background-color: rgb(123, 44, 191);
     border-color: rgb(123, 44, 191);
@@ -3978,7 +3346,6 @@ dialog {
     opacity: 0.7;
 }
 
-/* Botão "+ ADICIONAR NOVO LOCAL" */
 #abrirmodallocal {
     width: 100%;
     height: 40px;
@@ -3996,9 +3363,6 @@ dialog {
 #abrirmodallocal:hover {
     transform: scale(1.05);
 }
-
-
-/* ---------- Modal de pagamento ---------- */
 
 #modalpagamento {
     width: 90%;
@@ -4045,7 +3409,6 @@ dialog {
     font-weight: 500;
 }
 
-/* Campos (cartão e Pix) */
 #modalpagamento form,
 #areapix {
     display: flex;
@@ -4087,12 +3450,10 @@ dialog {
     gap: 14px;
 }
 
-/* Botão de copiar o código Pix */
 .btncopiar {
     background-color: rgb(123, 44, 191);
 }
 
-/* Pix */
 #areapix {
     align-items: center;
     text-align: center;
@@ -4124,9 +3485,6 @@ dialog {
     margin-top: 8px;
     opacity: 0.6;
 }
-
-
-/* ---------- Modal de novo local ---------- */
 
 #modallocal {
     width: 90%;
@@ -4193,7 +3551,6 @@ dialog {
     font-weight: 600;
 }
 
-/* Inputs no estilo da página de cadastro (.inputform) */
 #formlocal input {
     width: 100%;
     height: 44px;
@@ -4216,7 +3573,6 @@ dialog {
     box-shadow: 0 0 0 4px rgba(124, 58, 237, .25);
 }
 
-/* Link "Não sei meu CEP" */
 #formlocal .linkcep {
     align-self: flex-start;
     margin-top: -4px;
@@ -4232,14 +3588,6 @@ dialog {
     color: rgb(123, 44, 191);
     opacity: 1;
 }
-
-
-/* =====================================================
-   B9. PÁGINA DE PERFIL
-   (perfil, favoritos e configurações)
-   ===================================================== */
-
-/* ---------- Estrutura e menu lateral ---------- */
 
 #contperfil {
     width: 100%;
@@ -4266,9 +3614,9 @@ dialog {
     align-items: center;
     border-radius: 5px;
     border: 2px solid #181818;
-    position: sticky;       /* Fica fixo na tela */
-    top: 20px;              /* Distância do topo da tela ao grudar */
-    align-self: flex-start; /* Sem isso o sticky não funciona */
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
 }
 
 #menuperfil ul {
@@ -4289,7 +3637,7 @@ dialog {
     align-items: center;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    white-space: nowrap; /* Texto não quebra linha durante animação */
+    white-space: nowrap;
 }
 
 #menuperfil li:hover {
@@ -4300,7 +3648,7 @@ dialog {
 #MenuB img {
     width: 28px;
     height: 28px;
-    flex-shrink: 0; /* Impede a imagem de encolher quando a div fecha */
+    flex-shrink: 0;
     min-width: 28px;
 }
 
@@ -4325,9 +3673,6 @@ dialog {
     color: #fff;
 }
 
-
-/* ---------- Área de conteúdo (troca de páginas) ---------- */
-
 #contpaginas {
     width: 75%;
     padding: 30px;
@@ -4345,8 +3690,6 @@ dialog {
     display: none;
 }
 
-/* ---------- Perfil ---------- */
-
 #blocoperfil {
     width: 100%;
     min-height: 220px;
@@ -4361,7 +3704,6 @@ dialog {
     gap: 30px;
 }
 
-/* Área da foto */
 #imgperfil {
     width: 200px;
     height: 200px;
@@ -4443,15 +3785,12 @@ dialog {
     font-size: 40px;
 }
 
-/* ---------- Histórico de pedidos ---------- */
-
 #sempedidos {
     font-family: 'Montserrat', sans-serif;
     color: #fff;
     margin-top: 20px;
 }
 
-/* Rolável, mas sem barra visível */
 #listapedidos {
     margin-top: 20px;
     max-height: 520px;
@@ -4460,12 +3799,12 @@ dialog {
     flex-direction: column;
     gap: 16px;
 
-    scrollbar-width: none;      /* Firefox */
-    -ms-overflow-style: none;   /* Edge antigo */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
 }
 
 #listapedidos::-webkit-scrollbar {
-    display: none;              /* Chrome, Safari, Edge */
+    display: none;
 }
 
 .pedido {
@@ -4479,7 +3818,6 @@ dialog {
     border-radius: 10px;
 }
 
-/* Imagem centralizada na sua caixa, com zoom ao passar o mouse */
 .pedido-img {
     width: 150px;
     height: 150px;
@@ -4525,7 +3863,6 @@ dialog {
     opacity: 0.7;
 }
 
-/* Status com bolinha colorida */
 .pedido-status {
     display: flex;
     align-items: center;
@@ -4576,8 +3913,6 @@ dialog {
     background-color: #9d4edd;
     transform: translateY(-2px);
 }
-
-/* ---------- Modal do pedido ---------- */
 
 #modalpedido .conteudomodal {
     max-height: 80vh;
@@ -4691,8 +4026,6 @@ dialog {
     white-space: nowrap;
 }
 
-/* ---------- Caixa e fundo do modal do pedido ---------- */
-
 #modalpedido {
     width: 90%;
     max-width: 560px;
@@ -4748,13 +4081,12 @@ dialog {
     color: #e74c3c;
 }
 
-/* ---------- Favoritos ---------- */
-
 #pagfav img {
-    width: 60%;
+    width: 80%;
     height: auto;
-    margin: 0 auto 20px;
+    margin: 0 auto;
     border-radius: 20px;
+    margin-bottom: 20px;
 }
 
 #gradefavoritos {
@@ -4763,9 +4095,6 @@ dialog {
     grid-template-columns: repeat(4, 1fr);
     gap: 12px;
 }
-
-
-/* ---------- Configurações: estrutura dos blocos ---------- */
 
 #pagconfig h2 {
     color: #fff;
@@ -4812,12 +4141,10 @@ dialog {
     font-weight: 700;
 }
 
-
-/* ---------- Informações pessoais ---------- */
-
 #gradeinfoperfil {
     width: 100%;
-    margin: 20px auto 0;
+    margin: 0 auto;
+    margin-top: 20px;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
@@ -4842,7 +4169,6 @@ dialog {
     border-color: rgb(123, 44, 191);
 }
 
-/* A caixa acende quando o campo dentro dela está em foco */
 .infoperfil:focus-within {
     border-color: rgb(123, 44, 191);
 }
@@ -4874,7 +4200,6 @@ dialog {
     flex-direction: column;
 }
 
-/* Aviso do CPF */
 .dicaconfig {
     margin-top: 4px;
     font-size: 12px;
@@ -4883,7 +4208,6 @@ dialog {
     text-align: center;
 }
 
-/* Botão do lápis (editar) */
 .editarperfil {
     position: absolute;
     right: 0;
@@ -4917,8 +4241,6 @@ dialog {
     border-radius: 50%;
     object-fit: cover;
 }
-
-/* ---------- Modal de edição do perfil ---------- */
 
 #modalperfil {
     width: 90%;
@@ -5020,9 +4342,6 @@ dialog {
     cursor: wait;
 }
 
-
-/* ---------- Locais (lista e novo local) ---------- */
-
 .subtitulolocais {
     margin: 20px 0 10px;
     font-family: 'Montserrat', sans-serif;
@@ -5042,7 +4361,6 @@ dialog {
     text-align: center;
 }
 
-/* Lista rolável, sem barra (igual à do carrinho) */
 #listalocaisconfig {
     width: 100%;
     max-height: 300px;
@@ -5085,7 +4403,6 @@ dialog {
     overflow-wrap: anywhere;
 }
 
-/* Grupo de botões (editar + excluir) de cada local */
 .localconfig-acoes {
     display: flex;
     align-items: center;
@@ -5093,13 +4410,11 @@ dialog {
     flex-shrink: 0;
 }
 
-/* O lápis é o mesmo do perfil, só que fora do "absolute" */
 .localconfig .editarperfil {
     position: static;
     flex-shrink: 0;
 }
 
-/* Botão X: mesmo tamanho e efeito do lápis, na cor laranja */
 .excluirperfil {
     display: flex;
     align-items: center;
@@ -5124,7 +4439,6 @@ dialog {
     transform: scale(1.05);
 }
 
-/* Formulário de novo local */
 #formnovolocal {
     display: flex;
     flex-direction: column;
@@ -5171,7 +4485,6 @@ dialog {
     cursor: wait;
 }
 
-/* Mensagem de erro dos formulários de local */
 .erroform {
     margin-bottom: 10px;
     font-family: 'Montserrat', sans-serif;
@@ -5181,7 +4494,6 @@ dialog {
     text-align: center;
 }
 
-/* Link "Não sei meu CEP" */
 .linkcepconfig {
     font-family: 'Montserrat', sans-serif;
     font-size: 12px;
@@ -5203,9 +4515,6 @@ dialog {
 #formnovolocal .linkcepconfig:hover {
     color: rgb(123, 44, 191);
 }
-
-
-/* ---------- Modal de edição de local ---------- */
 
 #modallocalconfig {
     width: 90%;
@@ -5305,9 +4614,6 @@ dialog {
     cursor: wait;
 }
 
-
-/* ---------- Modal de confirmação (excluir local) ---------- */
-
 #modalexcluirlocal {
     width: 90%;
     max-width: 480px;
@@ -5340,16 +4646,14 @@ dialog {
     cursor: wait;
 }
 
-
-/* ---------- Deletar conta ---------- */
-
 .infodelete {
     width: 100%;
     max-width: 700px;
     padding: 8px;
-    margin: 20px auto 0;
+    margin: 0 auto;
     border: 2px dotted #fff;
     border-radius: 10px;
+    margin-top: 20px;
     display: flex;
     justify-content: center;
     flex-direction: column;
@@ -5395,8 +4699,9 @@ dialog {
 #btndelete {
     width: 300px;
     height: 34px;
-    margin: 20px auto 0;
+    margin: 0 auto;
     text-align: center;
+    margin-top: 20px;
     border: none;
     box-shadow: none;
     border-radius: 10px;
@@ -5412,11 +4717,6 @@ dialog {
 #btndelete:hover {
     transform: scale(1.05);
 }
-
-
-/* =====================================================
-   B10. PÁGINA SOBRE NÓS
-   ===================================================== */
 
 #sobrecont {
     width: 100%;
@@ -5435,9 +4735,6 @@ dialog {
     align-items: center;
 }
 
-
-/* ---------- Título e mascote ---------- */
-
 #sobretitulo {
     width: 60%;
     margin-left: 40px;
@@ -5446,16 +4743,16 @@ dialog {
 }
 
 #sobretitulo h2 {
-    font-size: 60px;
+    font-size: 100px;
 }
 
 #sobretitulo h3 {
-    font-size: 40px;
+    font-size: 60px;
     color: rgb(123, 44, 191);
 }
 
 #sobremascote {
-    width: 30%;
+    width: 40%;
     height: 100%;
     display: flex;
     align-items: center;
@@ -5471,22 +4768,19 @@ dialog {
     transform: translateX(50%);
 }
 
-
-/* ---------- Banner com texto ---------- */
-
 #divbanner {
     background-color: #181818;
-    width: 35%;
+    width: 45%;
     aspect-ratio: 232 / 265;
     flex-shrink: 0;
     overflow: hidden;
     clip-path: polygon(
-        0% 0%,       /* topo esquerdo */
-        97% 0%,      /* topo direito */
-        89% 32%,     /* inclinação para dentro */
-        100% 28%,    /* ponta que avança para a direita */
-        82% 93%,     /* diagonal até a base direita */
-        0% 100%      /* base esquerda */
+        0% 0%,
+        97% 0%,
+        89% 32%,
+        100% 28%,
+        82% 93%,
+        0% 100%
     );
 }
 
@@ -5494,13 +4788,13 @@ dialog {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover; /* a imagem cobre todo o polígono */
+    object-fit: cover;
 }
 
 #divbannertexto {
-    width: 50%;
+    width: 40%;
     margin-right: 80px;
-    text-align: center;
+    text-align: justify;
     font-family: 'Montserrat', sans-serif;
     font-size: 30px;
     font-weight: 700;
@@ -5514,26 +4808,19 @@ dialog {
     color: rgba(123, 44, 191);
 }
 
-
-/* ---------- Cartas de tópicos ----------
-   Linha de cartas (flex). Em telas menores as cartas dividem
-   a largura (A7) e, nos celulares, ficam uma embaixo da outra. */
-
 #divtopicos {
     width: 100%;
     height: auto;
-    padding: 40px 0;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
+    padding: 40px 0px 40px 0px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
     align-items: center;
 }
 
 .cartasobre {
-    width: 200px;
-    height: 260px;
+    width: 400px;
+    height: 480px;
     position: relative;
     margin: 0 auto;
     overflow: hidden;
@@ -5568,7 +4855,7 @@ dialog {
     padding: 25px;
     text-align: center;
     font-family: 'Montserrat', sans-serif;
-    font-size: 14px;
+    font-size: 30px;
     opacity: 0;
     transition: opacity 0.4s ease;
 }
@@ -5589,9 +4876,6 @@ dialog {
     transform: scale(1.05);
 }
 
-
-/* ---------- Banner largo ---------- */
-
 #imgbannersobre {
     width: 100%;
     height: auto;
@@ -5606,13 +4890,11 @@ dialog {
     display: block;
 }
 
-
-/* ---------- Seção do jogo ---------- */
-
 #jogosobre {
     width: 100%;
     height: auto;
     min-height: 500px;
+    padding: 40px 0px 40px 0px;
     background-color: #181818;
     display: flex;
     flex-direction: column;
@@ -5622,27 +4904,27 @@ dialog {
 
 #jogosobre h2 {
     font-family: 'Montserrat', sans-serif;
-    font-size: 65px;
+    font-size: 100px;
     color: #fff;
     text-align: center;
     margin-bottom: 40px;
 }
 
 #btnsobre {
-    width: 100%;
+    width: 60%;
     height: auto;
     display: flex;
-    margin: 0 auto;
     flex-direction: row;
     justify-content: center;
+    margin: 0 auto;
 }
 
 #btnsobrejogo {
-    width: 300px;
-    height: 65px;
+    width: 500px;
+    height: 150px;
     background: linear-gradient(-110deg, #4A148C, #8A2BE2);
     font-family: 'Montserrat', sans-serif;
-    font-size: 30px;
+    font-size: 40px;
     color: #FFFFFF;
     font-weight: 700;
     border: none;
@@ -5655,12 +4937,12 @@ dialog {
 }
 
 #btnsobreloja {
-    width: 300px;
-    height: 65px;
+    width: 500px;
+    height: 100px;
     margin-left: 20px;
     cursor: pointer;
     font-family: 'Montserrat', sans-serif;
-    font-size: 20px;
+    font-size: 30px;
     font-weight: 700;
     border-radius: 5px;
     background-color: transparent;
@@ -5673,13 +4955,6 @@ dialog {
     transform: translateY(-5px);
     background-color: rgb(123, 44, 191);
 }
-
-
-/* =====================================================
-   B11. DASHBOARD DRIPLAB
-   ===================================================== */
-
-/* ---------- 1. Configurações gerais ---------- */
 
 .dbx-raiz,
 .dbx-raiz *,
@@ -5704,9 +4979,6 @@ dialog {
     font-family: 'Montserrat', sans-serif;
 }
 
-
-/* ---------- 2. Menu lateral ---------- */
-
 .dbx-menu {
     width: 25%;
     max-width: 280px;
@@ -5718,7 +4990,6 @@ dialog {
     padding: 30px 20px;
 }
 
-/* Conteúdo que acompanha a rolagem da página */
 .dbx-menu-conteudo {
     width: 100%;
 
@@ -5726,7 +4997,6 @@ dialog {
     top: 20px;
 }
 
-/* Título do menu */
 .dbx-menu-titulo {
     margin: 0 0 24px;
 
@@ -5735,7 +5005,6 @@ dialog {
     font-weight: 800;
 }
 
-/* Lista de opções */
 .dbx-menu ul {
     width: 100%;
 
@@ -5752,7 +5021,6 @@ dialog {
     width: 100%;
 }
 
-/* Botões e links do menu */
 .dbx-opc {
     width: 100%;
     display: block;
@@ -5781,9 +5049,6 @@ dialog {
 .dbx-opc.dbx-ativo {
     background-color: #7B2CBF;
 }
-
-
-/* ---------- 3. Área de conteúdo ---------- */
 
 .dbx-conteudo {
     flex: 1;
@@ -5821,9 +5086,6 @@ dialog {
     font-weight: 500;
     opacity: 0.7;
 }
-
-
-/* ---------- 4. Campos e formulários ---------- */
 
 .dbx-form {
     max-width: 640px;
@@ -5863,9 +5125,6 @@ dialog {
     outline: none;
     border-color: #7B2CBF;
 }
-
-
-/* ---------- 5. Campo de envio de arquivos ---------- */
 
 .dbx-arquivo {
     width: 100%;
@@ -5918,9 +5177,6 @@ dialog {
     font-weight: 700;
 }
 
-
-/* ---------- 6. Botões ---------- */
-
 .dbx-btn {
     padding: 12px 24px;
 
@@ -5948,13 +5204,11 @@ dialog {
     cursor: wait;
 }
 
-/* Botões menores */
 .dbx-mini {
     padding: 8px 14px;
     font-size: 12px;
 }
 
-/* Variações de cores */
 .dbx-roxo {
     background-color: #7B2CBF;
 }
@@ -5966,9 +5220,6 @@ dialog {
 .dbx-cinza {
     background-color: #888;
 }
-
-
-/* ---------- 7. Listas com rolagem ---------- */
 
 .dbx-rolavel {
     max-height: 520px;
@@ -5983,9 +5234,6 @@ dialog {
 .dbx-modal-caixa::-webkit-scrollbar {
     display: none;
 }
-
-
-/* ---------- 8. Grades e cards ---------- */
 
 .dbx-grade {
     display: grid;
@@ -6017,7 +5265,6 @@ dialog {
     transform: scale(1.05);
 }
 
-/* Imagem do card */
 .dbx-card-img {
     height: 200px;
 
@@ -6045,7 +5292,6 @@ dialog {
     transform: scale(1.08);
 }
 
-/* Informações do card */
 .dbx-card-info {
     padding: 14px;
 
@@ -6072,7 +5318,6 @@ dialog {
     opacity: 0.7;
 }
 
-/* Foto de usuário */
 .dbx-card-img img.dbx-foto {
     width: 120px;
     height: 120px;
@@ -6081,9 +5326,6 @@ dialog {
 
     object-fit: cover;
 }
-
-
-/* ---------- 9. Contas de funcionários ---------- */
 
 .dbx-modo {
     display: flex;
@@ -6128,9 +5370,6 @@ dialog {
 .dbx-nivel-operador {
     background-color: #7B2CBF;
 }
-
-
-/* ---------- 10. Produtos nos formulários ---------- */
 
 .dbx-botoes-tipos {
     display: flex;
@@ -6220,9 +5459,6 @@ dialog {
     object-fit: contain;
 }
 
-
-/* ---------- 11. Modais ---------- */
-
 .dbx-modal {
     width: 90%;
     max-width: 720px;
@@ -6243,7 +5479,6 @@ dialog {
     background-color: rgba(0, 0, 0, 0.75);
 }
 
-/* Caixa interna do modal */
 .dbx-modal-caixa {
     position: relative;
 
@@ -6255,7 +5490,6 @@ dialog {
     scrollbar-width: none;
 }
 
-/* Botão de fechar */
 .dbx-fechar {
     position: absolute;
     top: 14px;
@@ -6279,7 +5513,6 @@ dialog {
     background-color: #D9D9D9;
 }
 
-/* Slogan do drop */
 .dbx-slogan {
     margin: 4px 0 12px;
 
@@ -6287,7 +5520,6 @@ dialog {
     color: #7B2CBF;
 }
 
-/* Separador */
 .dbx-linha {
     margin: 20px 0;
 
@@ -6295,16 +5527,12 @@ dialog {
     border-top: 2px dotted #D9D9D9;
 }
 
-/* Ações do modal */
 .dbx-acoes {
     display: flex;
     gap: 10px;
 
     margin-top: 20px;
 }
-
-
-/* ---------- 12. Produtos dentro do modal ---------- */
 
 .dbx-lista-prod {
     display: flex;
@@ -6322,7 +5550,6 @@ dialog {
     border-radius: 10px;
 }
 
-/* Imagem do produto */
 .dbx-prod-img {
     width: 110px;
     height: 110px;
@@ -6348,7 +5575,6 @@ dialog {
     object-fit: contain;
 }
 
-/* Informações do produto */
 .dbx-prod-info {
     display: flex;
     flex-direction: column;
@@ -6360,9 +5586,6 @@ dialog {
 .dbx-prod-info strong {
     font-size: 15px;
 }
-
-
-/* ---------- 13. Dados do modal ---------- */
 
 .dbx-dados {
     display: flex;
@@ -6384,63 +5607,447 @@ dialog {
     font-size: 14px;
 }
 
+.dbx-metricas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
 
+.dbx-card-metrica {
+    background-color: #fff;
+    border: 1px solid #D9D9D9;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
 
-/* =====================================================
-   =====================================================
-   PARTE C - TEMA CLARO / ESCURO
-   =====================================================
-   COMO FUNCIONA
-   - O tema.js coloca data-tema="claro" ou "escuro" no <html>.
-   - C1 define a paleta (variáveis) para os dois temas.
-   - C2 cuida da transição suave da troca de tema.
-   - C3 aplica a paleta SOMENTE no modo escuro, na mesma
-     ordem da Parte B. O modo claro continua usando as
-     cores originais da Parte B.
+.dbx-card-metrica-titulo {
+    font-size: 13px;
+    font-weight: 700;
+    color: #666;
+    text-transform: uppercase;
+}
 
-   POR QUE :where(...)
-   :where() zera a especificidade do prefixo. Assim cada regra
-   daqui empata com a regra original e vence só por vir depois.
-   Estados como :hover, :focus e :checked (mais específicos)
-   continuam funcionando normalmente.
+.dbx-card-metrica-valor {
+    font-size: 26px;
+    font-weight: 800;
+    color: #7B2CBF;
+}
 
-   PARA MUDAR UMA COR DO MODO ESCURO: altere só o valor em C1.
-   PARA ADICIONAR UM ELEMENTO NOVO: crie a regra dentro do
-   bloco de C3, na seção da página correspondente, e use as
-   variáveis de C1 (var(--texto), var(--superficie)...).
-   ===================================================== */
+.dbx-card-metrica-destaque {
+    color: #F77F00;
+}
 
+.dbx-nivel-cliente {
+    background-color: #2b7bbf;
+}
 
-/* =====================================================
-   C1. PALETA (VARIÁVEIS)
-   ===================================================== */
+.dbx-nivel-admin {
+    background-color: #F77F00;
+}
+
+.status-pendente, .status-aguardando-pagamento {
+    color: #f39c12;
+}
+
+.status-pago {
+    color: #27ae60;
+}
+
+.status-separacao, .status-embalado {
+    color: #7B2CBF;
+}
+
+.status-enviado, .status-transito {
+    color: #2980b9;
+}
+
+.status-entregue {
+    color: #16a085;
+}
+
+.status-cancelado, .status-devolvido {
+    color: #c0392b;
+}
+
+.dbx-pedido-item {
+    border: 1px solid #D9D9D9;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.dbx-pedido-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dbx-pedido-status-badge {
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.badge-aguardando { background: #fff3cd; color: #856404; }
+.badge-pago { background: #d4edda; color: #155724; }
+.badge-separacao { background: #e2d9f3; color: #4a154b; }
+.badge-embalado { background: #d1ecf1; color: #0c5460; }
+.badge-enviado { background: #cce5ff; color: #004085; }
+.badge-entregue { background: #d4edda; color: #155724; }
+.badge-cancelado { background: #f8d7da; color: #721c24; }
+
+.transparencia-criador {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #7B2CBF;
+    background-color: #f0e6fa;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+}
+
+.frete-box {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px dashed #D9D9D9;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
+
+.frete-resultado {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+& #conta {
+    gap: 12px;
+    padding-right: 12px;
+}
+
+& #secao-votacoes {
+    width: 92%;
+    padding: 24px 20px;
+}
+
+& #grade-propostas-votacao {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+& #cabecalho-votacoes h2 {
+    font-size: 22px;
+}
+
+& #secao-votacoes {
+    width: 94%;
+    margin: 30px auto;
+    padding: 20px 14px;
+    border-radius: 12px;
+}
+
+& #cabecalho-votacoes {
+    margin-bottom: 20px;
+}
+
+& #cabecalho-votacoes h2 {
+    font-size: 18px;
+}
+
+& #cabecalho-votacoes p {
+    font-size: 13px;
+}
+
+& #grade-propostas-votacao {
+    height: 520px;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+& .item-votacao h3 {
+    font-size: 18px;
+}
+
+& .linhafiltros {
+    gap: 30px;
+}
+
+& #opcroupatipo {
+    grid-template-columns: repeat(3, 130px);
+}
+
+& #grupoordena {
+    width: 200px;
+}
+
+& .cartatexto {
+    font-size: 13px;
+    padding: 12px;
+}
+
+& .cartatexto {
+    font-size: 16px;
+    padding: 20px;
+}
+
+#btntema {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+#btntema:focus-visible {
+    outline: 2px solid rgb(123, 44, 191);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+#secao-votacoes {
+    width: 75%;
+    margin: 50px auto;
+    padding: 30px;
+    box-sizing: border-box;
+    background-color: #fff;
+    border: 2px solid #181818;
+    border-radius: 15px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+#cabecalho-votacoes {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+#cabecalho-votacoes h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #181818;
+    margin-bottom: 10px;
+}
+
+#cabecalho-votacoes p {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    line-height: 1.6;
+}
+
+#cabecalho-votacoes strong {
+    color: #7B2CBF;
+    font-weight: 800;
+}
+
+#grade-propostas-votacao {
+    width: 100%;
+    height: 480px;
+    padding: 20px 6px 10px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 400px;
+    gap: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 20px;
+}
+
+#grade-propostas-votacao::-webkit-scrollbar {
+    display: none;
+}
+
+.item-votacao {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border: 2px solid #D9D9D9;
+    border-radius: 10px;
+    scroll-snap-align: start;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.item-votacao:hover {
+    transform: translateY(-5px);
+    border-color: #7B2CBF;
+    box-shadow: 0 5px 15px rgba(24, 24, 24, 0.10);
+}
+
+.votacao-topo {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.item-votacao h3 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #181818;
+}
+
+.votacao-contagem {
+    font-size: 13px;
+    font-weight: 800;
+    color: #7B2CBF;
+    white-space: nowrap;
+}
+
+.votacao-info {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.votacao-info::-webkit-scrollbar {
+    display: none;
+}
+
+.votacao-descricao {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: justify;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+.votacao-tags {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    padding-bottom: 6px;
+}
+
+.votacao-categoria {
+    white-space: nowrap;
+    padding: 5px 10px;
+    background-color: #7B2CBF;
+    color: #fff;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.votacao-criador {
+    font-size: 11px;
+    font-weight: 600;
+    color: #888;
+    padding-top: 10px;
+}
+
+.btn-votar {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #7B2CBF;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.btn-votar:hover {
+    background-color: #9D4EDD;
+    transform: translateY(-2px);
+}
+
+.votacao-criador, .btn-votar {
+    flex-shrink: 0;
+}
+
+.btn-votar.votado {
+    background-color: #F77F00;
+}
+
+.btn-votar.votado:hover {
+    background-color: #FF5A1F;
+}
+
+#pesquisaloja .opcroupa, #pesquisaloja .opctamanho {
+    height: 38px;
+}
+
+#produtodrop {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #181818;
+    transition: color 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+#produtodrop:hover {
+    color: #7B2CBF;
+}
 
 :root {
     color-scheme: light;
-
-    --fundo-pagina: #181818;       /* atrás de tudo (body) */
-    --fundo: #ffffff;              /* seções de largura total */
-    --superficie: #ffffff;         /* cards, caixas, modais */
-    --superficie-cinza: #D9D9D9;   /* caixas cinzas (descrição, carrinho, cards de votação) */
+    --fundo-pagina: #181818;
+    --fundo: #ffffff;
+    --superficie: #ffffff;
+    --superficie-cinza: #D9D9D9;
     --texto: #181818;
     --texto-suave: #555555;
-    --borda: #181818;              /* bordas fortes (inputs, filtros) */
-    --borda-suave: #D9D9D9;        /* bordas pontilhadas e divisórias */
+    --borda: #181818;
+    --borda-suave: #D9D9D9;
     --borda-fraca: rgba(24, 24, 24, 0.4);
-    --campo-fundo: #ffffff;        /* inputs e selects */
-    --painel: #181818;             /* blocos que já são escuros */
+    --campo-fundo: #ffffff;
+    --painel: #181818;
     --painel-borda: transparent;
-    --botao-neutro: #eeeeee;       /* paginação */
+    --botao-neutro: #eeeeee;
     --botao-neutro-hover: #d8d8d8;
-    --botao-escuro: #181818;       /* botões escuros (produto, senha) */
-    --trapezio: #000000;           /* trapézios da home */
-    --previa: #f2f2f2;             /* prévias de imagem no dashboard */
-    --arquivo-fundo: #fafafa;      /* campo de arquivo do dashboard */
+    --botao-escuro: #181818;
+    --trapezio: #000000;
+    --previa: #f2f2f2;
+    --arquivo-fundo: #fafafa;
 }
 
 html[data-tema="escuro"] {
     color-scheme: dark;
-
     --fundo-pagina: #0e0e10;
     --fundo: #121212;
     --superficie: #1e1e24;
@@ -6461,377 +6068,213 @@ html[data-tema="escuro"] {
     --arquivo-fundo: #1e1e24;
 }
 
-
-/* =====================================================
-   C2. TRANSIÇÃO DA TROCA DE TEMA
-   (não sobrescreve as transições dos elementos)
-   ===================================================== */
-
-body {
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-
-/* =====================================================
-   C3. APLICAÇÃO DO MODO ESCURO
-   ===================================================== */
-
 :where(html[data-tema="escuro"]) {
-
-    /* ---------- B1. Base ---------- */
-
     & body {
         background-color: var(--fundo-pagina);
         color: var(--texto);
     }
-
-    /* Campo de busca da loja (sem estilo próprio de cor) */
     & #campopesquisa {
         background-color: var(--campo-fundo);
         border-color: var(--borda);
         color: var(--texto);
     }
-
-
-    /* ---------- B3. Componentes compartilhados ---------- */
-
-    /* O contador da home fica sobre a caixa clara translúcida */
     & #droptime #tempo {
         color: #181818;
     }
-
-    & .item-content h3,
-    & .dropitem-content h3,
-    & .item-content p,
-    & .dropitem-content p {
+    & .item-content h3, & .dropitem-content h3, & .item-content p, & .dropitem-content p {
         color: var(--texto);
     }
-
     & .btncancelar {
         border-color: var(--texto);
         color: var(--texto);
     }
-
-
-    /* ---------- B4. Página inicial ---------- */
-
-    & #dropatual,
-    & #trapeziodrops {
+    & #dropatual, & #trapeziodrops {
         background-color: var(--fundo);
     }
-
     & #destaques {
         background-color: var(--superficie);
     }
-
     & .trapezio {
         background-color: var(--trapezio);
     }
-
-    & #textodropatual h2,
-    & #textodropatual p,
-    & #textodestaque h2,
-    & #textodestaque a {
+    & #textodropatual h2, & #textodropatual p, & #textodestaque h2, & #textodestaque a {
         color: var(--texto);
     }
-
     & #paginacao-destaques button {
         background-color: var(--botao-neutro);
         color: var(--texto);
     }
-
     & #paginacao-destaques button:hover {
         background-color: var(--botao-neutro-hover);
     }
-
-    /* Votação de drops */
     & #secao-votacoes {
         background-color: var(--superficie);
         border-color: var(--borda-suave);
     }
-
-    & #cabecalho-votacoes h2,
-    & .item-votacao h3 {
+    & #cabecalho-votacoes h2, & .item-votacao h3 {
         color: var(--texto);
     }
-
-    & #cabecalho-votacoes p,
-    & .votacao-descricao {
+    & #cabecalho-votacoes p, & .votacao-descricao {
         color: var(--texto-suave);
     }
-
     & .item-votacao {
         background-color: var(--superficie-cinza);
         border-color: var(--borda-suave);
     }
-
-
-    /* ---------- B5. Página da loja ---------- */
-
-    & #bannerloja,
-    & #droptimeloja,
-    & #contbuscaloja,
-    & #graderoupas {
+    & #bannerloja, & #droptimeloja, & #contbuscaloja, & #graderoupas {
         background-color: var(--fundo);
     }
-
-    & .opcroupa,
-    & .opctamanho {
+    & .opcroupa, & .opctamanho {
         border-color: var(--borda);
     }
-
-    & .opcroupa span,
-    & .opctamanho span {
+    & .opcroupa span, & .opctamanho span {
         color: var(--texto);
     }
-
-    /* Selecionado continua com texto branco */
-    & .opcroupa:has(input:checked) span,
-    & .opctamanho:has(input:checked) span {
+    & .opcroupa:has(input:checked) span, & .opctamanho:has(input:checked) span {
         color: #fff;
     }
-
     & #ordenar {
         background-color: var(--campo-fundo);
         border-color: var(--borda);
         color: var(--texto);
     }
-
     & #ordenar option {
         background-color: var(--campo-fundo);
         color: var(--texto);
     }
-
     & .btn-limpar {
         color: var(--texto);
     }
-
     & .btn-limpar::after {
         background-color: var(--texto);
     }
-
-    /* Caixa escura do próximo drop: ganha uma borda sutil */
     & #boxtimeloja {
         background-color: var(--painel);
         border: 1px solid var(--painel-borda);
     }
-
-
-    /* ---------- B6. Login ---------- */
-
     & #contforms {
         background-color: var(--fundo);
     }
-
-    & #recuperacao h1,
-    & #recuperacao p,
-    & .form-label,
-    & #contforms a {
+    & #recuperacao h1, & #recuperacao p, & .form-label, & #contforms a {
         color: var(--texto);
     }
-
     & .inputform {
         border-color: var(--borda);
         color: var(--texto);
     }
-
     & #areasenha button {
         background-color: var(--botao-escuro);
     }
-
-
-    /* ---------- B7. Produto ---------- */
-
     & #produto-container {
         background-color: var(--fundo);
     }
-
-    & #produtonome,
-    & #produtodrop,
-    & #produtovalor,
-    & #produtoinfo #grupotamroupa > label,
-    & .secao-produtos h2 {
+    & #produtonome, & #produtodrop, & #produtovalor, & #produtoinfo #grupotamroupa > label, & .secao-produtos h2 {
         color: var(--texto);
     }
-
     & #produtodescricao {
         background-color: var(--superficie-cinza);
         color: var(--texto-suave);
     }
-
     & #adicionar-carrinho {
         background-color: var(--botao-escuro);
     }
-
-
-    /* ---------- B8. Carrinho ---------- */
-
     & #contcarrinho {
         background-color: var(--fundo);
     }
-
-    & #titulocarrinho,
-    & .itemcarrinho-info h2,
-    & .itemcarrinho-info span,
-    & .itemcarrinho-qtd button,
-    & .itemcarrinho-qtd .qtd,
-    & .preco {
+    & #titulocarrinho, & .itemcarrinho-info h2, & .itemcarrinho-info span, & .itemcarrinho-qtd button, & .itemcarrinho-qtd .qtd, & .preco {
         color: var(--texto);
     }
-
     & #listaprodutos {
         border-color: var(--borda-suave);
     }
-
     & .itemcarrinho {
         border-bottom-color: var(--borda-suave);
     }
-
     & .itemcarrinho-img {
         background-color: var(--superficie-cinza);
     }
-
     & .itemcarrinho-qtd {
         border-color: var(--borda-fraca);
     }
-
     & #recibo {
         background-color: var(--painel);
         border: 1px solid var(--painel-borda);
     }
-
-    /* Modais da compra e do perfil (caixa branca no claro) */
-    & #modalpagamento,
-    & #modallocal,
-    & #modalperfil,
-    & #modallocalconfig,
-    & #modalexcluirlocal {
+    & #modalpagamento, & #modallocal, & #modalperfil, & #modallocalconfig, & #modalexcluirlocal {
         background-color: var(--superficie);
         color: var(--texto);
     }
-
-    & #fecharmodal,
-    & #fecharmodallocal,
-    & #fecharmodalperfil,
-    & #fecharmodallocalconfig {
+    & #fecharmodal, & #fecharmodallocal, & #fecharmodalperfil, & #fecharmodallocalconfig {
         color: var(--texto);
     }
-
-    & #modalpagamento input,
-    & #modalpagamento select,
-    & #formlocal input,
-    & #formperfil input,
-    & #formeditarlocal input {
+    & #modalpagamento input, & #modalpagamento select, & #formlocal input, & #formperfil input, & #formeditarlocal input {
         border-color: var(--borda);
         color: var(--texto);
     }
-
-    & #formlocal .linkcep,
-    & #formeditarlocal .linkcepconfig {
+    & #formlocal .linkcep, & #formeditarlocal .linkcepconfig {
         color: var(--texto);
     }
-
-    /* O QR Code (#qrpix) fica claro de propósito: precisa ser lido */
-
-
-    /* ---------- B9. Perfil ---------- */
-
     & #contperfil {
         background-color: var(--fundo);
     }
-
     & #menuperfil {
         background-color: var(--superficie);
         border-color: var(--borda);
     }
-
     & .opcmenuperfil {
         color: var(--texto);
     }
-
-    & #blocoperfil,
-    & #divperfil,
-    & #divdelete,
-    & #divlocais {
+    & #blocoperfil, & #divperfil, & #divdelete, & #divlocais {
         background-color: var(--painel);
         border: 1px solid var(--painel-borda);
     }
-
     & .localconfig {
         border-color: var(--borda-suave);
     }
-
-
-    /* ---------- B10. Sobre nós ---------- */
-
     & #sobrecont {
         background-color: var(--fundo);
     }
-
-
-    /* ---------- B11. Dashboard ---------- */
-
     & .dbx-raiz {
         background-color: var(--fundo);
         color: var(--texto);
     }
-
-    & .dbx-titulo,
-    & .dbx-subtitulo,
-    & .dbx-rotulo,
-    & .dbx-card-info h3,
-    & .dbx-card-info p,
-    & .dbx-x,
-    & .dbx-fechar {
+    & .dbx-titulo, & .dbx-subtitulo, & .dbx-rotulo, & .dbx-card-info h3, & .dbx-card-info p, & .dbx-x, & .dbx-fechar {
         color: var(--texto);
     }
-
     & .dbx-campo {
         background-color: var(--campo-fundo);
         border-color: var(--borda-suave);
         color: var(--texto);
     }
-
     & .dbx-campo:focus {
         border-color: #7B2CBF;
     }
-
     & .dbx-arquivo {
         background-color: var(--arquivo-fundo);
         border-color: var(--borda-suave);
         color: var(--texto-suave);
     }
-
     & .dbx-card {
         background-color: var(--superficie);
         border-color: var(--borda-suave);
         color: var(--texto);
     }
-
-    & .dbx-conta,
-    & .dbx-bloco,
-    & .dbx-prod {
+    & .dbx-conta, & .dbx-bloco, & .dbx-prod {
         border-color: var(--borda-suave);
     }
-
-    & .dbx-previa,
-    & .dbx-prod-img {
+    & .dbx-previa, & .dbx-prod-img {
         background-color: var(--previa);
     }
-
     & .dbx-modal {
         background-color: var(--superficie);
         color: var(--texto);
     }
-
     & .dbx-fechar:hover {
         background-color: var(--borda-suave);
     }
-
     & .dbx-linha {
         border-top-color: var(--borda-suave);
     }
-
     & .dbx-dados div {
         border-bottom-color: var(--borda-suave);
     }
