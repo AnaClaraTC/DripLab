@@ -62,10 +62,13 @@ router.get('/produtos/:id/comentarios', comentarioController.listarPorProduto);
 router.post('/produtos/:id/comentarios', auth, comentarioController.criar);
 router.delete('/comentarios/:id', auth, comentarioController.deletar);
 
-// Propostas e Votacao
+router.get('/votacao/ativa', authOpcional, votacaoController.obterVotacaoAtiva);
+router.get('/votacao/sessao', auth, permitir('admin', 'operador'), votacaoController.obterSessaoAdmin);
+router.post('/votacao/sessao', auth, permitir('admin', 'operador'), votacaoController.criarSessaoAdmin);
+router.put('/votacao/sessao', auth, permitir('admin', 'operador'), votacaoController.editarSessaoAdmin);
 router.get('/propostas', authOpcional, votacaoController.listarPropostas);
-router.post('/propostas', auth, permitir('admin'), votacaoController.criarProposta);
-router.delete('/propostas/:id', auth, permitir('admin'), votacaoController.deletarProposta);
+router.post('/propostas', auth, permitir('admin', 'operador'), votacaoController.criarProposta);
+router.delete('/propostas/:id', auth, permitir('admin', 'operador'), votacaoController.deletarProposta);
 router.post('/votar', auth, votacaoController.votar);
 router.post('/propostas/:id/votar', auth, votacaoController.votar);
 router.delete('/votos/:id_proposta', auth, votacaoController.removerVoto);

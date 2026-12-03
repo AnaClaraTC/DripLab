@@ -12,6 +12,7 @@
 
     <link rel="stylesheet" href="../static/css/style.css">
     <script src="../static/js/menuex.js" defer></script>
+    <script src="../static/js/tema.js"></script>
 </head>
 
 <body>
@@ -53,11 +54,15 @@
                     </ul>
                 </div>
             </li>
-
             <li>
                 <a href="carrinho.html">
                     <img src="../static/images/icones_menu/carrinho.png" alt="Carrinho">
                 </a>
+            </li>
+            <li>
+                <button type="button" id="btntema" aria-label="Ativar modo escuro" aria-pressed="false">
+                    <img src="../static/images/icones_menu/sol.png" alt="">
+                </button>
             </li>
         </ul>
     </nav>
@@ -125,6 +130,16 @@
         </div>
     </div>
 
+    <section id="secao-votacoes" hidden>
+        <div id="cabecalho-votacoes">
+            <h2>[VOTAÇÃO DA COMUNIDADE]</h2>
+            <p id="votacao-regra-texto"></p>
+            <p id="votacao-feedback" class="votacao-feedback" hidden></p>
+        </div>
+
+        <div id="grade-propostas-votacao"></div>
+    </section>
+
     <div id="destaques">
 
         <div id="textodestaque">
@@ -141,9 +156,7 @@
         </div>
 
     </div>
-
-
-
+    
     <div id="juntesesite">
         <a href="index.html">
             <img src="../static/images/promocional/imagem-juntese-site.png" alt="Junte-se ao site">
@@ -159,6 +172,7 @@
     <script src="../static/js/paginacao.js" defer></script>
     <script src="../static/js/votacao.js" defer></script>
     <script src="../static/js/index.js" defer></script>
+    <script src="../static/js/relogio.js" defer></script>
 
 </body>
 </html>

@@ -1,13 +1,3 @@
-/* =====================================================
-   DRIP LAB - countdown.js (relógio do próximo drop)
-
-   Conta regressiva para as 20:00 (8h da noite) do dia.
-   - Se já passou das 20h, marca o próximo dia (20h de amanhã).
-   - Atualiza a cada segundo.
-   - Funciona na página inicial (#destaque #tempo) e
-     na página da loja (#conttempodrop #tempo).
-   ===================================================== */
-
 (function () {
     "use strict";
 
@@ -19,10 +9,8 @@
         var agora = new Date();
         var alvo = new Date(agora);
 
-        // Alvo: hoje às 20:00:00
         alvo.setHours(20, 0, 0, 0);
 
-        // Se já passou das 20h, o próximo drop é amanhã
         if (agora >= alvo) {
             alvo.setDate(alvo.getDate() + 1);
         }
@@ -33,7 +21,7 @@
     function atualizarRelogio() {
         var agora = new Date();
         var alvo = getNextDrop();
-        var diff = alvo - agora; // milissegundos restantes
+        var diff = alvo - agora; 
 
         if (diff <= 0) {
             diff = 0;

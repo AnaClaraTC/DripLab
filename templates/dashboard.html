@@ -12,7 +12,8 @@
 
     <link rel="stylesheet" href="../static/css/style.css">
     <script src="../static/js/menuex.js" defer></script>
-    <script src="../static/js/mascaras.js" defer></script>
+    <script src="../static/js/autenticacao.js" defer></script>
+    <script src="../static/js/tema.js"></script>
 </head>
 
 <body>
@@ -58,6 +59,12 @@
                 <a href="carrinho.html">
                     <img src="../static/images/icones_menu/carrinho.png" alt="Carrinho">
                 </a>
+            </li>
+
+            <li>
+                <button type="button" id="btntema" aria-label="Ativar modo escuro" aria-pressed="false">
+                    <img src="../static/images/icones_menu/sol.png" alt="">
+                </button>
             </li>
         </ul>
     </nav>
@@ -242,23 +249,31 @@
             </div>
 
             <div class="dbx-pagina" id="dbx-pg-propostas" hidden>
-                <h2 class="dbx-titulo">[GESTÃO DE PROPOSTAS & VOTAÇÕES]</h2>
-                <p class="dbx-vazio" id="dbx-propostas-vazio" hidden>Nenhuma proposta cadastrada.</p>
-                <div id="dbx-lista-propostas" class="dbx-rolavel" style="margin-bottom: 24px;"></div>
+                <h2 class="dbx-titulo">[GESTÃO DE VOTAÇÃO]</h2>
+                <p id="dbx-votacao-aviso" class="dbx-vazio" hidden></p>
 
-                <h3 class="dbx-subtitulo">[CRIAR NOVA PROPOSTA DE VOTAÇÃO]</h3>
-                <form id="dbx-form-proposta" class="dbx-form" novalidate>
-                    <label class="dbx-rotulo" for="dbx-prop-titulo">Título da proposta</label>
-                    <input class="dbx-campo" type="text" id="dbx-prop-titulo" name="titulo" maxlength="100" placeholder="Ex: Drop Cyberpunk 2026" required>
+                <form id="dbx-form-votacao-sessao" class="dbx-form" novalidate>
+                    <label class="dbx-rotulo" for="dbx-vot-inicio">Data e hora de início</label>
+                    <input class="dbx-campo" type="datetime-local" id="dbx-vot-inicio" name="data_inicio" required>
 
-                    <label class="dbx-rotulo" for="dbx-prop-desc">Descrição da ideia / conceito</label>
-                    <textarea class="dbx-campo" id="dbx-prop-desc" name="descricao" rows="3" placeholder="Explique a proposta para a comunidade..."></textarea>
+                    <label class="dbx-rotulo" for="dbx-vot-fim">Data e hora de término</label>
+                    <input class="dbx-campo" type="datetime-local" id="dbx-vot-fim" name="data_fim" required>
 
-                    <label class="dbx-rotulo" for="dbx-prop-cat">Categoria</label>
-                    <input class="dbx-campo" type="text" id="dbx-prop-cat" name="categoria" maxlength="50" placeholder="Ex: Camisetas, Estilo Urbano" required>
+                    <label class="dbx-rotulo" for="dbx-vot-max">Limite de votos por usuário</label>
+                    <select class="dbx-campo" id="dbx-vot-max" name="max_votos" disabled>
+                        <option value="1">1 opção por usuário</option>
+                        <option value="2">Até 2 opções por usuário (disponível com 4+ propostas)</option>
+                    </select>
+
+                    <div class="dbx-vot-cabecalho">
+                        <h3 class="dbx-subtitulo">[PROPOSTAS DA VOTAÇÃO] (2 a 6)</h3>
+                        <button type="button" id="dbx-btn-add-proposta" class="dbx-btn dbx-roxo dbx-mini">+ ADICIONAR PROPOSTA</button>
+                    </div>
+
+                    <div id="dbx-vot-propostas-lista" class="dbx-vot-propostas-lista"></div>
 
                     <p class="dbx-erro" id="dbx-erro-prop" role="alert" hidden></p>
-                    <button type="submit" class="dbx-btn dbx-roxo">PUBLICAR PROPOSTA</button>
+                    <button type="submit" id="dbx-btn-salvar-votacao" class="dbx-btn dbx-roxo">CRIAR VOTAÇÃO</button>
                 </form>
             </div>
 

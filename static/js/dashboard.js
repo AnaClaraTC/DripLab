@@ -44,7 +44,6 @@
 
     if (tipoUsuario === 'operador') {
         if (itemMetricas) itemMetricas.hidden = true;
-        if (itemPropostas) itemPropostas.hidden = true;
         if (itemContas) itemContas.hidden = true;
 
         $$(".dbx-pagina").forEach(p => p.hidden = true);
@@ -457,7 +456,7 @@
                         <p style="font-size: 12px;"><strong>Tel:</strong> ${c.telefone}</p>
                         <div style="display: flex; justify-content: space-between; margin-top: 8px; font-weight: 700; font-size: 13px;">
                             <span>${c.totalPedidos} Pedido(s)</span>
-                            <span style="color: #7B2CBF;">${c.pontos || 0} Points</span>
+                            <span style="color: #7B2CBF;">${c.pontos || 0} pontos</span>
                         </div>
                     </div>
                 `;
@@ -776,120 +775,186 @@
         });
     }
 
-    async function carregarPropostas() {
-        if (tipoUsuario !== 'admin') return;
+    let sessaoVotacaoExiste = false;
+    const listaVotPropostas = el('dbx-vot-propostas-lista');
+    const btnAddProposta = el('dbx-btn-add-proposta');
+    const selectMaxVotos = el('dbx-vot-max');
+    const formVotacaoSessao = el('dbx-form-votacao-sessao');
+    const btnSalvarVotacao = el('dbx-btn-salvar-votacao');
+    const avisoVotacao = el('dbx-votacao-aviso');
 
-        const container = el('dbx-lista-propostas');
-        const avisoVazio = el('dbx-propostas-vazio');
-        if (!container) return;
+    function formatarParaInputDatetime(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso).slice(0, 16);
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function atualizarControlesPropostas() {
+        if (!listaVotPropostas) return;
+        const itens = [...listaVotPropostas.querySelectorAll('.dbx-vot-item-form')];
+        const total = itens.length;
+
+        if (btnAddProposta) {
+            btnAddProposta.disabled = total >= 6;
+        }
+
+        if (selectMaxVotos) {
+            if (total >= 4) {
+                selectMaxVotos.disabled = false;
+            } else {
+                selectMaxVotos.value = '1';
+                selectMaxVotos.disabled = true;
+            }
+        }
+
+        itens.forEach((item, idx) => {
+            const tituloIdx = item.querySelector('.dbx-vot-item-num');
+            if (tituloIdx) tituloIdx.textContent = `PROPOSTA ${idx + 1}`;
+            const btnRem = item.querySelector('.btn-rem-prop-item');
+            if (btnRem) btnRem.disabled = total <= 2;
+        });
+    }
+
+    function adicionarBlocoProposta(dados = {}) {
+        if (!listaVotPropostas) return;
+        const atual = listaVotPropostas.querySelectorAll('.dbx-vot-item-form').length;
+        if (atual >= 6) return;
+
+        const bloco = document.createElement('div');
+        bloco.className = 'dbx-vot-item-form';
+        bloco.dataset.idProposta = dados.id_proposta || '';
+
+        bloco.innerHTML = `
+            <div class="dbx-vot-item-topo">
+                <strong class="dbx-vot-item-num">PROPOSTA</strong>
+                <button type="button" class="dbx-btn dbx-laranja dbx-mini btn-rem-prop-item">REMOVER</button>
+            </div>
+            <label class="dbx-rotulo">Título</label>
+            <input class="dbx-campo vot-prop-titulo" type="text" maxlength="100" value="${dados.titulo ? dados.titulo.replace(/"/g, '&quot;') : ''}" placeholder="Ex: Drop Cyberpunk 2026" required>
+            <label class="dbx-rotulo">Categoria (separe por vírgula para tags)</label>
+            <input class="dbx-campo vot-prop-cat" type="text" maxlength="50" value="${dados.categoria ? dados.categoria.replace(/"/g, '&quot;') : ''}" placeholder="Ex: Streetwear, Urbano" required>
+            <label class="dbx-rotulo">Descrição</label>
+            <textarea class="dbx-campo vot-prop-desc" rows="2" placeholder="Explique o conceito da proposta...">${dados.descricao || ''}</textarea>
+        `;
+
+        bloco.querySelector('.btn-rem-prop-item').addEventListener('click', () => {
+            if (listaVotPropostas.querySelectorAll('.dbx-vot-item-form').length <= 2) return;
+            bloco.remove();
+            atualizarControlesPropostas();
+        });
+
+        listaVotPropostas.appendChild(bloco);
+        atualizarControlesPropostas();
+    }
+
+    if (btnAddProposta) {
+        btnAddProposta.addEventListener('click', () => adicionarBlocoProposta({}));
+    }
+
+    async function carregarPropostas() {
+        if (!listaVotPropostas) return;
 
         try {
-            const resp = await fetch('/api/propostas', {
+            const resp = await fetch('/api/votacao/sessao', {
                 headers: { 'Authorization': 'Bearer ' + token }
             });
             if (!resp.ok) return;
 
-            const propostas = await resp.json();
-            container.innerHTML = '';
+            const dados = await resp.json();
+            listaVotPropostas.innerHTML = '';
 
-            if (propostas.length === 0) {
-                if (avisoVazio) avisoVazio.hidden = false;
-                return;
+            if (dados.existe && dados.sessao) {
+                sessaoVotacaoExiste = true;
+                if (avisoVotacao) {
+                    avisoVotacao.textContent = 'Já existe uma votação cadastrada. Edite os dados abaixo (criação de nova votação bloqueada).';
+                    avisoVotacao.hidden = false;
+                }
+                if (btnSalvarVotacao) btnSalvarVotacao.textContent = 'SALVAR ALTERAÇÕES NA VOTAÇÃO';
+                if (el('dbx-vot-inicio')) el('dbx-vot-inicio').value = formatarParaInputDatetime(dados.sessao.data_inicio);
+                if (el('dbx-vot-fim')) el('dbx-vot-fim').value = formatarParaInputDatetime(dados.sessao.data_fim);
+
+                const props = Array.isArray(dados.propostas) ? dados.propostas : [];
+                props.forEach(p => adicionarBlocoProposta(p));
+                while (listaVotPropostas.querySelectorAll('.dbx-vot-item-form').length < 2) {
+                    adicionarBlocoProposta({});
+                }
+
+                if (selectMaxVotos) {
+                    selectMaxVotos.value = props.length >= 4 && Number(dados.sessao.max_votos) === 2 ? '2' : '1';
+                }
+            } else {
+                sessaoVotacaoExiste = false;
+                if (avisoVotacao) avisoVotacao.hidden = true;
+                if (btnSalvarVotacao) btnSalvarVotacao.textContent = 'CRIAR VOTAÇÃO';
+                adicionarBlocoProposta({});
+                adicionarBlocoProposta({});
             }
-
-            if (avisoVazio) avisoVazio.hidden = true;
-
-            propostas.forEach(prop => {
-                const div = document.createElement('div');
-                div.className = 'dbx-conta';
-                div.dataset.busca = `${prop.titulo} ${prop.categoria}`.toLowerCase();
-
-                const criador = prop.criador ? `${prop.criador.nome} (${(prop.criador.tipo || 'admin').toUpperCase()})` : 'DripLab';
-
-                div.innerHTML = `
-                    <div>
-                        <strong>${prop.titulo}</strong> (${prop.categoria})
-                        <br><small>${prop.descricao || 'Sem descrição'}</small>
-                        <br><span class="transparencia-criador">Criado por: ${criador}</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <span class="dbx-nivel dbx-nivel-gerente" style="background-color: #7B2CBF;">${prop.quantidade_votos || 0} VOTO(S)</span>
-                        <button type="button" class="dbx-btn dbx-laranja dbx-mini btn-del-prop" data-id="${prop.id_proposta}">EXCLUIR</button>
-                    </div>
-                `;
-
-                container.appendChild(div);
-            });
-
-            container.querySelectorAll('.btn-del-prop').forEach(btn => {
-                btn.addEventListener('click', async () => {
-                    if (!confirm('Deseja excluir esta proposta de votação?')) return;
-                    try {
-                        const r = await fetch(`/api/propostas/${btn.dataset.id}`, {
-                            method: 'DELETE',
-                            headers: { 'Authorization': 'Bearer ' + token }
-                        });
-                        if (r.ok) {
-                            carregarPropostas();
-                            carregarMetricas();
-                        } else {
-                            const err = await r.json();
-                            alert(err.mensagem || 'Erro ao excluir proposta.');
-                        }
-                    } catch (e) {
-                        alert('Erro de conexão ao remover proposta.');
-                    }
-                });
-            });
-        } catch (e) {
-            console.error('Erro ao carregar propostas:', e);
-        }
+            atualizarControlesPropostas();
+        } catch (e) {}
     }
 
-    const formNovaProp = el('dbx-form-proposta');
-    if (formNovaProp) {
-        formNovaProp.addEventListener('submit', async (e) => {
+    if (formVotacaoSessao) {
+        formVotacaoSessao.addEventListener('submit', async (e) => {
             e.preventDefault();
             const erroP = el('dbx-erro-prop');
             if (erroP) erroP.hidden = true;
 
-            const titulo = (formNovaProp.elements['titulo'] || {}).value;
-            const descricao = (formNovaProp.elements['descricao'] || {}).value;
-            const categoria = (formNovaProp.elements['categoria'] || {}).value;
+            const data_inicio = el('dbx-vot-inicio') ? el('dbx-vot-inicio').value : '';
+            const data_fim = el('dbx-vot-fim') ? el('dbx-vot-fim').value : '';
+            const blocos = [...listaVotPropostas.querySelectorAll('.dbx-vot-item-form')];
 
-            if (!titulo || !categoria) {
+            const propostas = blocos.map(b => ({
+                id_proposta: b.dataset.idProposta ? Number(b.dataset.idProposta) : null,
+                titulo: (b.querySelector('.vot-prop-titulo') || {}).value || '',
+                categoria: (b.querySelector('.vot-prop-cat') || {}).value || '',
+                descricao: (b.querySelector('.vot-prop-desc') || {}).value || ''
+            }));
+
+            if (!data_inicio || !data_fim) {
                 if (erroP) {
-                    erroP.textContent = 'Preencha título e categoria da proposta.';
+                    erroP.textContent = 'Informe a data de início e de término da votação.';
                     erroP.hidden = false;
                 }
                 return;
             }
 
+            if (propostas.length < 2 || propostas.length > 6) {
+                if (erroP) {
+                    erroP.textContent = 'Cadastre entre 2 e 6 propostas.';
+                    erroP.hidden = false;
+                }
+                return;
+            }
+
+            const max_votos = propostas.length >= 4 && selectMaxVotos ? Number(selectMaxVotos.value) : 1;
+            const metodo = sessaoVotacaoExiste ? 'PUT' : 'POST';
+
             try {
-                const resp = await fetch('/api/propostas', {
-                    method: 'POST',
+                const resp = await fetch('/api/votacao/sessao', {
+                    method: metodo,
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': 'Bearer ' + token
                     },
-                    body: JSON.stringify({ titulo, descricao, categoria })
+                    body: JSON.stringify({ data_inicio, data_fim, max_votos, propostas })
                 });
 
                 const resJson = await resp.json();
                 if (!resp.ok) {
                     if (erroP) {
-                        erroP.textContent = resJson.mensagem || 'Erro ao publicar proposta.';
+                        erroP.textContent = resJson.mensagem || 'Erro ao salvar votação.';
                         erroP.hidden = false;
                     }
                 } else {
-                    alert('Proposta criada e publicada com sucesso!');
-                    formNovaProp.reset();
-                    carregarPropostas();
+                    alert(resJson.mensagem || 'Votação salva com sucesso!');
+                    await carregarPropostas();
                     carregarMetricas();
                 }
             } catch (err) {
                 if (erroP) {
-                    erroP.textContent = 'Erro de conexão ao criar proposta.';
+                    erroP.textContent = 'Erro de conexão ao salvar votação.';
                     erroP.hidden = false;
                 }
             }

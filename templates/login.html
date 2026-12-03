@@ -12,9 +12,8 @@
 
     <link rel="stylesheet" href="../static/css/style.css">
     <script src="../static/js/menuex.js" defer></script>
-    <script src="../static/js/mascaras.js" defer></script>
     <script src="../static/js/autenticacao.js" defer></script>
-
+    <script src="../static/js/tema.js"></script>
     
 </head>
 
@@ -48,7 +47,6 @@
                 <button type="button" id="btnperfil" aria-expanded="false" aria-controls="menuextra">
                     <img src="../static/images/icones_menu/usuario.png" alt="Minha conta">
                 </button>
-
                 <div id="menuextra" class="menuextra">
                     <ul id="loginfo">
                         <li><a href="login.html">CADASTRAR/LOGAR</a></li>
@@ -57,13 +55,16 @@
                     </ul>
                 </div>
             </li>
-
             <li>
                 <a href="carrinho.html">
                     <img src="../static/images/icones_menu/carrinho.png" alt="Carrinho">
                 </a>
             </li>
-
+            <li>
+                <button type="button" id="btntema" aria-label="Ativar modo escuro" aria-pressed="false">
+                    <img src="../static/images/icones_menu/sol.png" alt="">
+                </button>
+            </li>
 
         </ul>
     </nav>
