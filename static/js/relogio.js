@@ -21,7 +21,7 @@
     function atualizarRelogio() {
         var agora = new Date();
         var alvo = getNextDrop();
-        var diff = alvo - agora; 
+        var diff = alvo - agora;
 
         if (diff <= 0) {
             diff = 0;
@@ -33,10 +33,8 @@
         var segundos = totalSegundos % 60;
 
         var tempos = document.querySelectorAll("#tempo");
-
         tempos.forEach(function (tempo) {
             var spans = tempo.querySelectorAll("span");
-
             if (spans.length >= 5) {
                 spans[0].textContent = pad(horas);
                 spans[2].textContent = pad(minutos);
@@ -55,8 +53,14 @@
         });
     }
 
-    document.addEventListener("DOMContentLoaded", function () {
+    function iniciar() {
         atualizarRelogio();
         setInterval(atualizarRelogio, 1000);
-    });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciar);
+    } else {
+        iniciar();
+    }
 })();
