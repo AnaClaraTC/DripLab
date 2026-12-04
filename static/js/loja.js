@@ -78,7 +78,6 @@
                         <div class="item-content">
                             <h3>${p.nome.toUpperCase()}</h3>
                             <p>${moeda(p.preco)}</p>
-                            <span class="transparencia-criador">Por: ${criadorNome} • ${criadorTipo}</span>
                         </div>
                     </a>
                 `;
@@ -93,11 +92,15 @@
         const termo = (el('campopesquisa') || {}).value || '';
         const radioCategoria = formPesquisa ? formPesquisa.querySelector('input[name="roupa"]:checked') : null;
         const categoria = radioCategoria ? radioCategoria.value : '';
+        const tamanhos = formPesquisa
+            ? [...formPesquisa.querySelectorAll('input[name="tamanho"]:checked')].map(c => c.value.toLowerCase())
+            : [];
         const ordem = selectOrdenar ? selectOrdenar.value : 'recente';
 
         carregarProdutos({
             busca: termo.trim(),
             categoria,
+            tamanho: tamanhos.join(','),
             ordenar: ordem
         });
     }
@@ -109,11 +112,17 @@
         });
 
         const inputBusca = el('campopesquisa');
+        let timerBusca = null;
         if (inputBusca) {
             inputBusca.addEventListener('input', () => {
-                executarBusca();
+                clearTimeout(timerBusca);
+                timerBusca = setTimeout(() => executarBusca(), 250);
             });
         }
+
+        formPesquisa.querySelectorAll('input[name="tamanho"]').forEach(chk => {
+            chk.addEventListener('change', () => executarBusca());
+        });
 
         const btnLimpar = formPesquisa.querySelector('.btn-limpar');
         if (btnLimpar) {

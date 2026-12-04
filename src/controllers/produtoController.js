@@ -14,7 +14,15 @@ async function listar(req, res) {
     }
 
     if (tamanho) {
-      whereClause.tamanho = tamanho.toLowerCase();
+      const listaTamanhos = String(tamanho)
+        .split(',')
+        .map(t => t.trim().toLowerCase())
+        .filter(Boolean);
+      if (listaTamanhos.length === 1) {
+        whereClause.tamanho = listaTamanhos[0];
+      } else if (listaTamanhos.length > 1) {
+        whereClause.tamanho = { [Op.in]: listaTamanhos };
+      }
     }
 
     if (id_drop) {
