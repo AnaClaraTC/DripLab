@@ -113,6 +113,88 @@
             </div>
         </div><!-- Fim do box do produto -->
 
+        <!--Frete e Comentários-->
+        <!-- Frete -->
+            <section class="frete-box">
+                <h2 class="frete-titulo">[CALCULAR FRETE E PRAZO]</h2>
+                <p class="frete-texto">Informe seu CEP para ver as opções de entrega.</p>
+
+                <div class="frete-linha">
+                    <input type="text" id="calc-frete-cep" class="frete-input" placeholder="00000-000"
+                        maxlength="9" inputmode="numeric" aria-label="CEP">
+                    <button type="button" id="btn-calc-frete" class="frete-btn">CALCULAR</button>
+                </div>
+
+                <div id="calc-frete-resultado" class="frete-resultado" hidden></div>
+            </section>
+
+            <!-- Avaliações e comentários -->
+            <section class="secao-produtos">
+                <h2>[AVALIAÇÕES E COMENTÁRIOS]</h2>
+
+                <div id="lista-comentarios" class="lista-comentarios">
+
+                    <article class="comentario">
+                        <div class="comentario-topo">
+                            <div class="comentario-avatar">M</div>
+                            <div class="comentario-autor">
+                                <strong>Marina S.</strong>
+                                <span class="comentario-tipo">CLIENTE</span>
+                            </div>
+                            <span class="comentario-data">12/11/2026</span>
+                        </div>
+                    
+                        <p class="comentario-texto">Amei a modelagem! O caimento oversized ficou exatamente como nas fotos e a estampa é ainda mais bonita pessoalmente. Já quero as outras peças do drop.</p>
+                    </article>
+
+                    <article class="comentario">
+                        <div class="comentario-topo">
+                            <div class="comentario-avatar">R</div>
+                            <div class="comentario-autor">
+                                <strong>Rafael T.</strong>
+                                <span class="comentario-tipo">CLIENTE</span>
+                            </div>
+                            <span class="comentario-data">28/10/2026</span>
+                        </div>
+                  
+                        <p class="comentario-texto">Tecido grosso e confortável, perfeito pro friozinho. Pedi tamanho G e serviu soltinho, do jeito que eu queria.</p>
+                    </article>
+
+                    <article class="comentario">
+                        <div class="comentario-topo">
+                            <div class="comentario-avatar">J</div>
+                            <div class="comentario-autor">
+                                <strong>Julia P.</strong>
+                                <span class="comentario-tipo">CLIENTE</span>
+                            </div>
+                            <span class="comentario-data">15/10/2026</span>
+                        </div>
+                      
+                        <p class="comentario-texto">Peça linda e bem acabada. Só achei a manga um pouquinho longa pra mim, mas combina com o estilo da peça. Recomendo!</p>
+                    </article>
+
+                    <article class="comentario">
+                        <div class="comentario-topo">
+                            <div class="comentario-avatar">D</div>
+                            <div class="comentario-autor">
+                                <strong>DripLab</strong>
+                                <span class="comentario-tipo comentario-tipo-admin">ADMIN</span>
+                            </div>
+                            <span class="comentario-data">10/10/2026</span>
+                        </div>
+                        <p class="comentario-texto">Obrigado a todos pelo carinho com o drop No Mundo da Lua! Em breve teremos novidades. 🚀</p>
+                    </article>
+
+                </div>
+
+                <form id="form-novo-comentario" class="form-comentario">
+                    <label for="texto-comentario" class="form-comentario-label">Deixe sua opinião sobre esta peça:</label>
+                    <textarea id="texto-comentario" class="comentario-input" rows="3"
+                            placeholder="Escreva seu comentário..." required></textarea>
+                    <button type="submit" class="comentario-btn">ENVIAR COMENTÁRIO</button>
+                </form>
+            </section>
+
         
 
         <!-- Produtos em destaque -->
@@ -496,6 +578,7 @@
 
     <script src="../static/js/menuex.js" defer></script>
     <script src="../static/js/slide.js" defer></script>
+    <script src="../static/js/produto-vitrine.js" defer></script>
 
 </body>
 </html>
