@@ -25,7 +25,6 @@
                         opcTipoContainer.appendChild(label);
                     });
 
-                    // Adiciona evento aos radios de categoria para busca imediata
                     opcTipoContainer.querySelectorAll('input[name="roupa"]').forEach(radio => {
                         radio.addEventListener('change', () => {
                             executarBusca();
@@ -59,11 +58,6 @@
             if (!produtos || produtos.length === 0) {
                 const msgVazia = document.createElement('p');
                 msgVazia.className = 'grade-vazia-mensagem';
-                msgVazia.style.gridColumn = '1 / -1';
-                msgVazia.style.textAlign = 'center';
-                msgVazia.style.padding = '40px 20px';
-                msgVazia.style.color = '#777';
-                msgVazia.style.fontSize = '15px';
                 msgVazia.textContent = 'Nenhum produto encontrado.';
                 grade.appendChild(msgVazia);
                 return;
@@ -84,7 +78,7 @@
                         <div class="item-content">
                             <h3>${p.nome.toUpperCase()}</h3>
                             <p>${moeda(p.preco)}</p>
-                            <span class="transparencia-criador">Cadastrado por: ${criadorNome} (${criadorTipo})</span>
+                            <span class="transparencia-criador">Por: ${criadorNome} • ${criadorTipo}</span>
                         </div>
                     </a>
                 `;

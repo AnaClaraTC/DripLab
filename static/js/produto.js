@@ -44,7 +44,6 @@
                     imgTag.alt = p.nome;
                 }
             }
-
             const criadorNome = p.criador ? p.criador.nome : 'DripLab';
             const criadorTipo = p.criador ? (p.criador.tipo || 'admin').toUpperCase() : 'ADMIN';
 
@@ -53,8 +52,6 @@
                 badgeCriador = document.createElement("span");
                 badgeCriador.id = "transparencia-criador-badge";
                 badgeCriador.className = "transparencia-criador";
-                badgeCriador.style.display = "inline-block";
-                badgeCriador.style.marginBottom = "10px";
                 const nomeEl = el("produtonome");
                 if (nomeEl && nomeEl.parentNode) {
                     nomeEl.parentNode.insertBefore(badgeCriador, nomeEl.nextSibling);
