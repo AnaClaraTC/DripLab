@@ -45,26 +45,6 @@
                 }
             }
 
-            // Banner do Drop no produto.html
-            const bannerDropEl = el("produtobanner");
-            if (bannerDropEl) {
-                if (p.drop && p.drop.banner_produto) {
-                    bannerDropEl.src = p.drop.banner_produto;
-                    bannerDropEl.alt = `Banner do drop ${p.drop.nome}`;
-                } else {
-                    // Busca banner do drop ativo
-                    fetch('/api/drops/ativo')
-                        .then(r => r.json())
-                        .then(dAtivo => {
-                            if (dAtivo && dAtivo.banner_produto) {
-                                bannerDropEl.src = dAtivo.banner_produto;
-                                bannerDropEl.alt = `Banner do drop ${dAtivo.nome}`;
-                            }
-                        })
-                        .catch(() => {});
-                }
-            }
-
             const criadorNome = p.criador ? p.criador.nome : 'DripLab';
             const criadorTipo = p.criador ? (p.criador.tipo || 'admin').toUpperCase() : 'ADMIN';
 
@@ -92,7 +72,6 @@
     }
 
     async function carregarSecoesRelacionadas(produtoAtual) {
-        // 1. Destaques / Mais Vendidos
         const secoes = document.querySelectorAll('.secao-produtos');
         let secaoDestaques = null;
         let secaoDrop = null;
@@ -243,7 +222,8 @@
         btnCalcFrete.addEventListener("click", async () => {
             const cep = inputCep.value.trim();
             if (!cep) {
-                alert("Informe um CEP para cálculo.");
+                resultadoFrete.hidden = false;
+                resultadoFrete.innerHTML = `<p class="frete-erro">Informe um CEP para cálculo.</p>`;
                 return;
             }
 
@@ -258,23 +238,30 @@
                 });
 
                 const dados = await resp.json();
+                resultadoFrete.hidden = false;
+
                 if (!resp.ok) {
-                    alert(dados.mensagem || "Erro ao calcular frete.");
+                    resultadoFrete.innerHTML = `<p class="frete-erro">${dados.mensagem || "Erro ao calcular frete."}</p>`;
                     return;
                 }
 
-                resultadoFrete.hidden = false;
                 resultadoFrete.innerHTML = `
-                    <strong>Destino: ${dados.localidade || ''} / ${dados.uf || ''}</strong>
+                    <p class="frete-destino">Destino: ${dados.localidade || ''} / ${dados.uf || ''}</p>
                     ${(dados.opcoes || []).map(o => `
-                        <div style="display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #eee;">
-                            <span>${o.nome} (${o.prazo}):</span>
-                            <strong>${o.valor === 0 ? 'GRÁTIS' : moeda(o.valor)}</strong>
+                        <div class="frete-opcao">
+                            <div class="frete-opcao-info">
+                                <span class="frete-opcao-nome">${o.nome}</span>
+                                <span class="frete-opcao-prazo">${o.prazo}</span>
+                            </div>
+                            <span class="frete-valor ${o.valor === 0 ? 'frete-gratis' : ''}">
+                                ${o.valor === 0 ? 'GRÁTIS' : moeda(o.valor)}
+                            </span>
                         </div>
                     `).join('')}
                 `;
             } catch (err) {
-                alert("Erro ao conectar com o serviço de frete.");
+                resultadoFrete.hidden = false;
+                resultadoFrete.innerHTML = `<p class="frete-erro">Erro ao conectar com o serviço de frete.</p>`;
             } finally {
                 btnCalcFrete.disabled = false;
                 btnCalcFrete.textContent = "CALCULAR";
@@ -285,6 +272,13 @@
     const listaComentarios = el("lista-comentarios");
     const avisoSemComentarios = el("sem-comentarios");
     const formComentario = el("form-novo-comentario");
+
+    function formatarDataComentario(dataStr) {
+        if (!dataStr) return '';
+        const d = new Date(dataStr);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
 
     async function carregarComentarios() {
         if (!listaComentarios || !produtoId) return;
@@ -308,21 +302,28 @@
 
             comentarios.forEach(c => {
                 const autorNome = c.autor ? c.autor.nome : 'Cliente';
-                const autorTipo = c.autor ? c.autor.tipo : 'cliente';
+                const autorTipo = (c.autor ? c.autor.tipo : 'cliente').toLowerCase();
+                const isAdmin = autorTipo === 'admin' || autorTipo === 'operador';
+                const inicial = autorNome.trim().charAt(0).toUpperCase() || 'C';
+                const dataFormatada = formatarDataComentario(c.createdAt || c.data_criacao || c.data);
                 const podeExcluir = ehModerador || (usuarioAtual.id_usuario && c.id_usuario === usuarioAtual.id_usuario);
 
                 const div = document.createElement("div");
-                div.style.padding = "12px";
-                div.style.background = "#fafafa";
-                div.style.border = "1px solid #e0e0e0";
-                div.style.borderRadius = "6px";
+                div.className = "comentario";
 
                 div.innerHTML = `
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-                        <strong>${autorNome} <small style="color: #888;">(${autorTipo.toUpperCase()})</small></strong>
-                        ${podeExcluir ? `<button type="button" class="btn-excluir-comentario" data-id="${c.id_comentario}" style="background: none; border: none; color: #d62828; cursor: pointer; font-size: 12px; font-weight: 700;">EXCLUIR</button>` : ''}
+                    <div class="comentario-topo">
+                        <div class="comentario-avatar">${inicial}</div>
+                        <div class="comentario-autor">
+                            <strong>${autorNome}</strong>
+                            <span class="comentario-tipo ${isAdmin ? 'comentario-tipo-admin' : ''}">
+                                ${autorTipo.toUpperCase()}
+                            </span>
+                        </div>
+                        <span class="comentario-data">${dataFormatada}</span>
+                        ${podeExcluir ? `<button type="button" class="btn-excluir-comentario" data-id="${c.id_comentario}" style="background: none; border: none; color: #FF5A1F; cursor: pointer; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 800; margin-left: 8px;">EXCLUIR</button>` : ''}
                     </div>
-                    <p style="font-size: 14px; color: #333; margin: 0;">${c.texto}</p>
+                    <p class="comentario-texto">${c.texto}</p>
                 `;
 
                 listaComentarios.appendChild(div);
