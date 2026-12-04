@@ -76,7 +76,6 @@
             </div>
 
             <div id="produtoinfo">
-                <img id="produtobanner" src="../static/images/banner_drop/banner_lua.png" alt="Banner do drop No Mundo da Lua">
                 <h2 id="produtonome">MOLETOM OVERSIZED</h2>
                 <h3 id="produtovalor">R$ 29,99</h3>
 
@@ -107,27 +106,34 @@
 
         <button type="button" id="adicionar-carrinho">Adicionar ao Carrinho</button>
 
-        <div class="frete-box">
-            <h3 style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">CALCULAR FRETE E PRAZO</h3>
-            <div style="display: flex; gap: 8px; max-width: 420px;">
-                <input type="text" id="calc-frete-cep" class="inputlocalconfig campocep" data-mask="cep" placeholder="00000-000" maxlength="9" inputmode="numeric" style="padding: 10px; border: 1px solid #ccc; border-radius: 6px;">
-                <button type="button" id="btn-calc-frete" class="dbx-btn dbx-roxo" style="padding: 10px 16px;">CALCULAR</button>
-            </div>
-            <div id="calc-frete-resultado" class="frete-resultado" hidden></div>
-        </div>
+<section class="frete-box">
+    <h2 class="frete-titulo">[CALCULAR FRETE E PRAZO]</h2>
+    <p class="frete-texto">Informe seu CEP para ver as opções de entrega.</p>
 
-        <section class="secao-produtos" style="margin-top: 30px;">
-            <h2>[AVALIAÇÕES E COMENTÁRIOS]</h2>
-            <div id="lista-comentarios" style="margin: 16px 0; display: flex; flex-direction: column; gap: 12px;">
-                <p id="sem-comentarios" style="color: #666; font-size: 14px;">Ainda não há comentários sobre este produto.</p>
-            </div>
+    <div class="frete-linha">
+        <input type="text" id="calc-frete-cep" class="frete-input campocep" data-mask="cep" 
+            placeholder="00000-000" maxlength="9" inputmode="numeric" aria-label="CEP">
+        <button type="button" id="btn-calc-frete" class="frete-btn">CALCULAR</button>
+    </div>
 
-            <form id="form-novo-comentario" style="max-width: 600px; display: flex; flex-direction: column; gap: 8px; margin-top: 16px;">
-                <label for="texto-comentario" style="font-weight: 700; font-size: 14px;">Deixe sua opinião sobre esta peça:</label>
-                <textarea id="texto-comentario" class="inputlocalconfig" rows="3" placeholder="Escreva seu comentário..." style="width: 100%; border: 1px solid #ccc; border-radius: 6px; padding: 10px;" required></textarea>
-                <button type="submit" class="dbx-btn dbx-roxo" style="width: auto; align-self: flex-start; padding: 10px 20px;">ENVIAR COMENTÁRIO</button>
-            </form>
-        </section>
+    <div id="calc-frete-resultado" class="frete-resultado" hidden></div>
+</section>
+
+<!-- Avaliações e comentários -->
+<section class="secao-produtos">
+    <h2>[AVALIAÇÕES E COMENTÁRIOS]</h2>
+
+    <div id="lista-comentarios" class="lista-comentarios">
+        <p id="sem-comentarios">Ainda não há comentários sobre este produto.</p>
+    </div>
+
+    <form id="form-novo-comentario" class="form-comentario">
+        <label for="texto-comentario" class="form-comentario-label">Deixe sua opinião sobre esta peça:</label>
+        <textarea id="texto-comentario" class="comentario-input" rows="3"
+                placeholder="Escreva seu comentário..." required></textarea>
+        <button type="submit" class="comentario-btn">ENVIAR COMENTÁRIO</button>
+    </form>
+</section>
 
         <section class="secao-produtos">
 

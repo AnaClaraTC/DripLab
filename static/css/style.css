@@ -650,6 +650,11 @@
             margin: 24px auto 50px;
         }
 
+        & .frete-box {
+            width: 92%;
+            margin: 30px auto 0;
+        }
+
         & .secao-produtos {
             width: 92%;
             margin: 30px auto;
@@ -692,6 +697,59 @@
 
         & .trilho {
             gap: 14px;
+        }
+
+        & .frete-box {
+            padding: 16px;
+        }
+
+        & .frete-titulo {
+            font-size: 17px;
+        }
+
+        & .frete-linha {
+            flex-direction: column;
+            max-width: 100%;
+        }
+
+        & .frete-resultado {
+            max-width: 100%;
+        }
+
+        & .frete-btn {
+            width: 100%;
+        }
+
+        & .frete-opcao-nome,
+        & .frete-valor {
+            font-size: 14px;
+        }
+
+        & .comentario {
+            padding: 12px;
+        }
+
+        & .comentario-topo {
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        & .comentario-avatar {
+            width: 36px;
+            height: 36px;
+            font-size: 15px;
+        }
+
+        & .comentario-texto {
+            font-size: 13px;
+        }
+
+        & .comentario-btn {
+            width: 100%;
+        }
+
+        & .lista-comentarios {
+            max-height: 420px;
         }
     }
 }
@@ -2804,6 +2862,301 @@ dialog {
     font-size: 14px;
     font-weight: 600;
 }
+
+/* ---------- Frete ---------- */
+
+.frete-box {
+    width: 90%;
+    margin: 40px auto 0;
+    padding: 24px;
+    background-color: #fff;
+    border: 2px dotted #D9D9D9;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.frete-titulo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #181818;
+    margin-bottom: 6px;
+}
+
+.frete-texto {
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 16px;
+}
+
+.frete-linha {
+    max-width: 460px;
+    display: flex;
+    gap: 10px;
+}
+
+.frete-input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    background-color: #fff;
+    border: 2px solid #181818;
+    border-radius: 10px;
+    outline: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #181818;
+    text-align: center;
+    transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.frete-input:focus {
+    border-color: rgb(123, 44, 191);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, .25);
+}
+
+.frete-btn {
+    padding: 0 24px;
+    height: 44px;
+    background-color: rgb(123, 44, 191);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.frete-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(123, 44, 191, 0.35);
+}
+
+.frete-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.frete-resultado {
+    max-width: 460px;
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.frete-destino {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #7B2CBF;
+}
+
+.frete-opcao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 2px dotted #D9D9D9;
+}
+
+.frete-opcao-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.frete-opcao-nome {
+    font-size: 15px;
+    font-weight: 700;
+    color: #181818;
+}
+
+.frete-opcao-prazo {
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+}
+
+.frete-valor {
+    font-size: 15px;
+    font-weight: 800;
+    color: #181818;
+    white-space: nowrap;
+}
+
+.frete-gratis {
+    color: #FF5A1F;
+}
+
+.frete-erro {
+    font-size: 13px;
+    font-weight: 600;
+    color: #FF5A1F;
+}
+
+/* ---------- Comentários ---------- */
+
+.lista-comentarios {
+    max-height: 480px;
+    margin: 16px 0;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.lista-comentarios::-webkit-scrollbar {
+    display: none;
+}
+
+#sem-comentarios {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+}
+
+.comentario {
+    padding: 16px;
+    background-color: #F3F3F3;
+    border: 2px solid #D9D9D9;
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.comentario:hover {
+    transform: translateY(-3px);
+    border-color: #7B2CBF;
+    box-shadow: 0 5px 15px rgba(24, 24, 24, 0.10);
+}
+
+.comentario-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.comentario-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #7B2CBF;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.comentario-autor {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.comentario-autor strong {
+    font-size: 15px;
+    font-weight: 800;
+    color: #181818;
+}
+
+.comentario-tipo {
+    padding: 2px 10px;
+    background-color: #7B2CBF;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.comentario-tipo-admin {
+    background-color: #FF5A1F;
+}
+
+.comentario-data {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: #888;
+}
+
+.comentario-texto {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #333;
+}
+
+.form-comentario {
+    max-width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.form-comentario-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #181818;
+}
+
+.comentario-input {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    background-color: #fff;
+    border: 2px solid #181818;
+    border-radius: 10px;
+    outline: none;
+    resize: vertical;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #181818;
+    transition: border-color 0.4s, box-shadow 0.4s;
+}
+
+.comentario-input:focus {
+    border-color: rgb(123, 44, 191);
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, .25);
+}
+
+.comentario-btn {
+    align-self: flex-start;
+    padding: 12px 24px;
+    background-color: rgb(123, 44, 191);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.comentario-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(123, 44, 191, 0.35);
+}
+
+/* ---------- Sliders de outros produtos ---------- */
 
 .secao-produtos {
     width: 90%;
@@ -5685,22 +6038,6 @@ dialog {
     margin-top: 4px;
 }
 
-.frete-box {
-    margin-top: 16px;
-    padding: 16px;
-    border: 1px dashed #D9D9D9;
-    border-radius: 8px;
-    background-color: #fafafa;
-}
-
-.frete-resultado {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-size: 13px;
-}
-
 /* Botão de tema no menu */
 #btntema {
     background-color: transparent;
@@ -5719,24 +6056,6 @@ dialog {
    =====================================================
    PARTE C - TEMA CLARO / ESCURO
    =====================================================
-   COMO FUNCIONA
-   - O tema.js coloca data-tema="claro" ou "escuro" no <html>.
-   - C1 define a paleta (variáveis) para os dois temas.
-   - C2 cuida da transição suave da troca de tema.
-   - C3 aplica a paleta SOMENTE no modo escuro, na mesma
-     ordem da Parte B. O modo claro continua usando as
-     cores originais da Parte B.
-
-   POR QUE :where(...)
-   :where() zera a especificidade do prefixo. Assim cada regra
-   daqui empata com a regra original e vence só por vir depois.
-   Estados como :hover, :focus e :checked (mais específicos)
-   continuam funcionando normalmente.
-
-   PARA MUDAR UMA COR DO MODO ESCURO: altere só o valor em C1.
-   PARA ADICIONAR UM ELEMENTO NOVO: crie a regra dentro do
-   bloco de C3, na seção da página correspondente, e use as
-   variáveis de C1 (var(--texto), var(--superficie)...).
    ===================================================== */
 
 
@@ -5747,24 +6066,24 @@ dialog {
 :root {
     color-scheme: light;
 
-    --fundo-pagina: #181818;       /* atrás de tudo (body) */
-    --fundo: #ffffff;              /* seções de largura total */
-    --superficie: #ffffff;         /* cards, caixas, modais */
-    --superficie-cinza: #D9D9D9;   /* caixas cinzas (descrição, carrinho, cards de votação) */
+    --fundo-pagina: #181818;
+    --fundo: #ffffff;
+    --superficie: #ffffff;
+    --superficie-cinza: #D9D9D9;
     --texto: #181818;
     --texto-suave: #555555;
-    --borda: #181818;              /* bordas fortes (inputs, filtros) */
-    --borda-suave: #D9D9D9;        /* bordas pontilhadas e divisórias */
+    --borda: #181818;
+    --borda-suave: #D9D9D9;
     --borda-fraca: rgba(24, 24, 24, 0.4);
-    --campo-fundo: #ffffff;        /* inputs e selects */
-    --painel: #181818;             /* blocos que já são escuros */
+    --campo-fundo: #ffffff;
+    --painel: #181818;
     --painel-borda: transparent;
-    --botao-neutro: #eeeeee;       /* paginação */
+    --botao-neutro: #eeeeee;
     --botao-neutro-hover: #d8d8d8;
-    --botao-escuro: #181818;       /* botões escuros (produto, senha) */
-    --trapezio: #000000;           /* trapézios da home */
-    --previa: #f2f2f2;             /* prévias de imagem no dashboard */
-    --arquivo-fundo: #fafafa;      /* campo de arquivo do dashboard */
+    --botao-escuro: #181818;
+    --trapezio: #000000;
+    --previa: #f2f2f2;
+    --arquivo-fundo: #fafafa;
 }
 
 html[data-tema="escuro"] {
@@ -5793,7 +6112,6 @@ html[data-tema="escuro"] {
 
 /* =====================================================
    C2. TRANSIÇÃO DA TROCA DE TEMA
-   (não sobrescreve as transições dos elementos)
    ===================================================== */
 
 body {
@@ -5814,7 +6132,6 @@ body {
         color: var(--texto);
     }
 
-    /* Campo de busca da loja (sem estilo próprio de cor) */
     & #campopesquisa {
         background-color: var(--campo-fundo);
         border-color: var(--borda);
@@ -5824,7 +6141,6 @@ body {
 
     /* ---------- B3. Componentes compartilhados ---------- */
 
-    /* O contador da home fica sobre a caixa clara translúcida */
     & #droptime #tempo {
         color: #181818;
     }
@@ -5873,7 +6189,6 @@ body {
         background-color: var(--botao-neutro-hover);
     }
 
-    /* Votação de drops */
     & #secao-votacoes {
         background-color: var(--superficie);
         border-color: var(--borda-suave);
@@ -5914,7 +6229,6 @@ body {
         color: var(--texto);
     }
 
-    /* Selecionado continua com texto branco */
     & .opcroupa:has(input:checked) span,
     & .opctamanho:has(input:checked) span {
         color: #fff;
@@ -5939,7 +6253,6 @@ body {
         background-color: var(--texto);
     }
 
-    /* Caixa escura do próximo drop: ganha uma borda sutil */
     & #boxtimeloja {
         background-color: var(--painel);
         border: 1px solid var(--painel-borda);
@@ -5992,6 +6305,46 @@ body {
         background-color: var(--botao-escuro);
     }
 
+    & .frete-box {
+        background-color: var(--superficie);
+        border-color: var(--borda-suave);
+    }
+
+    & .frete-titulo,
+    & .frete-opcao-nome,
+    & .frete-valor,
+    & .comentario-autor strong,
+    & .comentario-texto,
+    & .form-comentario-label {
+        color: var(--texto);
+    }
+
+    & .frete-gratis {
+        color: #FF5A1F;
+    }
+
+    & .frete-texto,
+    & .frete-opcao-prazo,
+    & #sem-comentarios {
+        color: var(--texto-suave);
+    }
+
+    & .frete-opcao {
+        border-bottom-color: var(--borda-suave);
+    }
+
+    & .frete-input,
+    & .comentario-input {
+        background-color: var(--campo-fundo);
+        border-color: var(--borda);
+        color: var(--texto);
+    }
+
+    & .comentario {
+        background-color: var(--superficie-cinza);
+        border-color: var(--borda-suave);
+    }
+
 
     /* ---------- B8. Carrinho ---------- */
 
@@ -6029,7 +6382,6 @@ body {
         border: 1px solid var(--painel-borda);
     }
 
-    /* Modais da compra e do perfil (caixa branca no claro) */
     & #modalpagamento,
     & #modallocal,
     & #modalperfil,
@@ -6059,8 +6411,6 @@ body {
     & #formeditarlocal .linkcepconfig {
         color: var(--texto);
     }
-
-    /* O QR Code (#qrpix) fica claro de propósito: precisa ser lido */
 
 
     /* ---------- B9. Perfil ---------- */
