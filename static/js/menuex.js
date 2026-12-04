@@ -8,11 +8,23 @@ function limparSessao() {
     ['token', 'driplab_token', 'usuario', 'driplab_usuario'].forEach((chave) => {
         localStorage.removeItem(chave);
     });
-    const linksPerfil = loginfo && loginfo.querySelectorAll('a[href="perfil.html"], a[data-link-perfil]');
-    linksPerfil?.forEach((linkPerfil) => {
+
+    if (!loginfo) return;
+
+    const linkLogin = loginfo.querySelector('a[data-link-login]');
+    if (linkLogin && linkLogin.parentElement) {
+        linkLogin.parentElement.hidden = false;
+        linkLogin.removeAttribute('data-link-login');
+    }
+
+    const linksPerfil = loginfo.querySelectorAll('a[href="perfil.html"], a[data-link-perfil]');
+    linksPerfil.forEach((linkPerfil) => {
         linkPerfil.href = 'login.html';
         linkPerfil.removeAttribute('data-link-perfil');
     });
+
+    const liDash = document.getElementById('link-dashboard-menu');
+    if (liDash) liDash.remove();
 }
 
 async function validarSessao() {
@@ -44,16 +56,17 @@ async function validarSessao() {
 function atualizarMenu(usuario) {
     if (!loginfo) return;
 
-    const linkLogin = loginfo.querySelector('a[href="login.html"]');
+    const linkLogin = loginfo.querySelector('a[href="login.html"]:not([data-link-perfil]), a[data-link-login]');
     const linkPerfil = loginfo.querySelector('a[href="perfil.html"], a[data-link-perfil]');
     const tipo = usuario.tipo || 'cliente';
 
-    if (linkLogin) {
-        linkLogin.textContent = `${usuario.nome.split(' ')[0].toUpperCase()} (${tipo.toUpperCase()})`;
-        linkLogin.href = 'perfil.html';
-        linkLogin.dataset.linkPerfil = 'true';
+    if (linkLogin && linkLogin.parentElement) {
+        linkLogin.dataset.linkLogin = 'true';
+        linkLogin.parentElement.hidden = true;
     }
+
     if (linkPerfil) {
+        linkPerfil.textContent = `ACESSAR PERFIL (${usuario.nome.split(' ')[0].toUpperCase()})`;
         linkPerfil.href = 'perfil.html';
         linkPerfil.dataset.linkPerfil = 'true';
     }
